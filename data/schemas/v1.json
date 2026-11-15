@@ -1,0 +1,50 @@
+{
+  "heading": {
+    "content": "Heading",
+    "size": 4,
+    "color": "dark",
+    "className": "",
+    "x": 45, "y": 45,
+    "rotation": -1
+  },
+  "text": {
+    "content": "Some interesting text",
+    "size": 1.75,
+    "color": "dark",
+    "className": "",
+    "x": 45, "y": 45,
+    "rotation": -1
+  },
+  "image": {
+    "src": "",
+    "objectFit": "cover",
+    "className": "",
+    "x": 45, "y": 45,
+    "width": 10, "height": 10,
+    "rotation": -1
+  },
+  "input": {
+    "key": "",
+    "placeholder": "",
+    "size": 1.75,
+    "className": "",
+    "x": 45, "y": 49,
+    "width": 10, "height": 2,
+    "rotation": -1
+  },
+  "button": {
+    "label": "",
+    "action": "",
+    "className": "",
+    "x": 45, "y": 47.5,
+    "width": 10, "height": 5,
+    "rotation": -1
+  },
+  "clickbox": {
+    "action": "",
+    "className": "",
+    "x": 45, "y": 45,
+    "width": 10, "height": 10,
+    "rotation": 0
+  }
+}

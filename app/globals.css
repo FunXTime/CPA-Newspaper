@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-burbank);
+  --font-heading: var(--font-akira);
+
+  --color-base: #090909;
+  --color-panel: #121212;
+  --color-panel-raised: #181818;
+  --color-edge: #242424;
+  --color-edge-strong: #292929;
+
+  --color-ink: #f5f5f5;
+  --color-faint: #9a9a9a;
+
+  --color-accent: #5bbcff;
+  --color-accent-soft: #132535;
+}
+
+.font-burbank {
+  font-family: var(--font-burbank);
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-edge-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::selection {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+::placeholder {
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.newspaper-element {
+  color: #333333;
+}
+
+.monacoEditorWrapper {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,72 @@
+import localFont from "next/font/local";
+import Telemetry from "@/components/Telemetry";
+import "./globals.css";
+
+const akira = localFont({
+  src: "../public/fonts/AkiraExpanded-SuperBold.ttf",
+  variable: "--font-akira",
+  display: "swap"
+});
+
+const burbank = localFont({
+  src: [
+    {
+      path: "../public/fonts/BurbankSmall-Medium.otf",
+      weight: "500",
+      style: "medium",
+    },
+    {
+      path: "../public/fonts/BurbankSmall-Bold.otf",
+      weight: "700",
+      style: "bold",
+    },
+  ],
+  variable: "--font-burbank",
+});
+
+const siteURL = "https://cpa-newspaper.vercel.app";
+
+export const viewport = {
+  themeColor: "#27384d"
+};
+
+export const metadata = {
+  title: "CPA Newspaper",
+  description: "The official monthly newspaper at Club Penguin Armies",
+  openGraph: {
+    title: "Club Penguin Armies - Newspaper",
+    description: "The official monthly newspaper at Club Penguin Armies.",
+    url: siteURL,
+    siteName: "CPA Newspaper",
+    images: [
+      {
+        url: "/icons/apple-icon.png",
+        width: 180,
+        height: 180,
+        alt: "Club Penguin's classic newspaper icon",
+      },
+    ],
+    locale: "en_US",
+    type: "website"
+  },
+  twitter: {
+    card: "summary"
+  },
+  metadataBase: new URL(siteURL)
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body className={`${akira.variable} ${burbank.variable} antialiased`}>
+        <div className="min-h-full flex flex-col overflow-hidden bg-base">
+          <main>
+            {children}
+          </main>
+        </div>
+
+        <Telemetry />
+      </body>
+    </html>
+  );
+}
