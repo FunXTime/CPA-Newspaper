@@ -242,6 +242,16 @@
           "x": 53,
           "y": 26,
           "rotation": -1
+        },
+        "button2": {
+          "type": "button",
+          "label": "Submit something",
+          "x": 19,
+          "y": 75,
+          "width": 15,
+          "height": 5,
+          "rotation": -1,
+          "action": "inputPopup-orange-riddleSubmission-Submit a riddle."
         }
       }
     }

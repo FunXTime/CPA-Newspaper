@@ -100,6 +100,7 @@ These actions may be used in the `action` property where applicable.
 **`"page-[n]"`:** Navigates the user to the nth page
 **`"saveInput-[key1],[key2],…"`:** Accepts input(s) from the keyed inputs and sends it to the database
 **`"popup-<tone>-[text]"`:** Creates a popup of an optional tone (`blue` (default) or `orange`) displaying the specified text
+**`"inputPopup-<tone>-[key]-[text]"`:** Creates a popup with a text box, displaying the specified text. Its Submit button saves what the reader typed under `[key]` (same as an input element's `key`). The tone is optional (`blue` (default) or `orange`); `[key]` must not contain a hyphen (`-`)
 
 ## Updating the Last Issue
 

@@ -77,22 +77,7 @@ export function Button({ label, size, disabled, onClick }) {
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className={`
-        ${INTERACTABLE_STYLE}
-        shadow-[0_5px_5px_rgba(0,0,0,0.25)]
-        cursor-pointer
-        transition-all
-        duration-100
-        hover:bg-[#f9edcc]
-        hover:border-[#4d321f]
-        active:translate-y-[2px]
-        active:shadow-[inset_0_5px_5px_rgba(0,0,0,0.25)]
-        focus-visible:border-[#4d321f]
-        focus-visible:shadow-[0_5px_5px_rgba(0,0,0,0.25),0_0_0_2px_rgba(107,74,47,0.2)]
-        disabled:cursor-not-allowed
-        disabled:opacity-50
-        disabled:pointer-events-none
-      `}
+      className="paper-button font-burbank truncate"
       style={{ fontSize: `${size}cqw` }}
     >
       {label}

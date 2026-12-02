@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const TONES = {
   blue: {
@@ -37,6 +37,7 @@ const BUTTON_TONES = {
 };
 
 let current = null;
+let nextId = 0;
 const listeners = new Set();
 const emit = () => listeners.forEach((listener) => listener());
 
@@ -44,12 +45,24 @@ const emit = () => listeners.forEach((listener) => listener());
  * showPopup({
  *   message: "The connection is lost. Waddle on!",
  *   tone: "blue" | "orange",
- *   buttons: [{ label: "Okay", tone: "blue" | "orange", onClick: () => {} }]
+ *   input: { placeholder: "Type here", maxLength: 500 },  // optional text box
+ *   buttons: [{
+ *     label: "Okay",
+ *     tone: "blue" | "orange",
+ *     requiresInput: false,        // disabled until the text box has content
+ *     onClick: (value) => {}       // value is the text box's content
+ *   }]
  * })
- * A button closes the popup after its onClick, unless onClick returns false.
+ * A button closes the popup after its onClick, unless onClick returns false
+ * or onClick opened a different popup.
  */
-export function showPopup({ message, tone = "blue", buttons = [{ label: "Okay" }] }) {
-  current = { message, tone, buttons };
+export function showPopup({
+  message,
+  tone = "blue",
+  input = null,
+  buttons = [{ label: "Okay" }]
+}) {
+  current = { id: ++nextId, message, tone, input, buttons };
   emit();
 }
 
@@ -65,9 +78,19 @@ const subscribe = (listener) => {
 
 export function PopupHost() {
   const popup = useSyncExternalStore(subscribe, () => current, () => null);
+  const [typed, setTyped] = useState({ id: null, text: "" });
   if (!popup) return null;
 
   const tone = TONES[popup.tone] ?? TONES.blue;
+  const value = typed.id === popup.id ? typed.text : "";
+  const isDisabled = (button) => button.requiresInput && value.trim() === "";
+  const primary = popup.buttons.find((button) => button.requiresInput);
+
+  function press(button) {
+    if (isDisabled(button)) return;
+    const result = button.onClick?.(value);
+    if (result !== false && current === popup) hidePopup();
+  }
 
   return (
     <div
@@ -101,6 +124,32 @@ export function PopupHost() {
           {popup.message}
         </p>
 
+        {popup.input && (
+          <input
+            autoFocus
+            value={value}
+            maxLength={popup.input.maxLength ?? 500}
+            placeholder={popup.input.placeholder}
+            spellCheck={false}
+            className="font-burbank font-bold block w-full outline-none truncate"
+            style={{
+              marginTop: "3cqw",
+              padding: "1cqw 1.5cqw",
+              fontSize: "2.25cqw",
+              borderRadius: "2cqw",
+              border: "0.35cqw solid #6b4a2f",
+              background: "#f4e5bd",
+              color: "#3b2a1a",
+              boxShadow: "inset 0 0.4cqw 0.4cqw rgba(0, 0, 0, 0.25)",
+              userSelect: "text"
+            }}
+            onChange={(e) => setTyped({ id: popup.id, text: e.target.value })}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && primary) press(primary);
+            }}
+          />
+        )}
+
         <div
           className="flex flex-wrap items-center justify-center"
           style={{ gap: "1.5cqw", marginTop: "3.5cqw" }}
@@ -111,7 +160,8 @@ export function PopupHost() {
             return (
               <button
                 key={button.label + index}
-                className="font-burbank font-bold text-white cursor-pointer outline-none active:scale-95 transition-colors duration-150"
+                disabled={isDisabled(button)}
+                className="font-burbank font-bold text-white cursor-pointer outline-none active:scale-95 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
                 style={{
                   minWidth: "20cqw",
                   padding: "1cqw",
@@ -123,14 +173,12 @@ export function PopupHost() {
                   background: colors.top
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = colors.hover;
+                  if (!isDisabled(button)) e.currentTarget.style.background = colors.hover;
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = colors.top;
                 }}
-                onClick={() => {
-                  if (button.onClick?.() !== false) hidePopup();
-                }}
+                onClick={() => press(button)}
               >
                 {button.label}
               </button>

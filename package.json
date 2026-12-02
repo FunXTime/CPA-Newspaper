@@ -1,6 +1,6 @@
 {
   "name": "cpa-newspaper",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An interactive, modern newspaper provider for Club Penguin Armies",
   "author": "Fun X Time",
   "private": true,
@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
-    "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.119.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { renderPage } from "@/lib/render";
-import { submitInputs } from "@/lib/supabase/functions";
-import { PopupHost, showPopup } from "@/components/Popup";
+import { submitResponses } from "@/lib/render/actions/submit";
+import { PopupHost } from "@/components/Popup";
 import Editor from "./Editor";
 import Toolbar from "./Toolbar";
 
@@ -219,32 +219,24 @@ export default function Newspaper({ issue, schema, lastIssue }) {
               }
               values[key] = input.value;
             }
-            if (Object.keys(values).length === 0) return;
-            if (Object.values(values).every((value) => value.trim() === "")) {
-              showPopup({
-                message: "You need to fill in something before you submit!",
-                tone: "orange"
-              });
-              return;
+            const ok = await submitResponses({
+              issue: draft.issue,
+              page: pageNumber,
+              values
+            });
+            if (!ok) return;
+            for (const key of keys) {
+              const input = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
+              if (input) input.value = "";
             }
-            const result = await submitInputs(draft.issue, pageNumber, values);
-            if (result.ok) {
-              for (const key of keys) {
-                const input = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
-                if (input) input.value = "";
-              }
-              showPopup({
-                message: "Your response has been submitted!",
-                tone: "blue"
-              });
-            } else {
-              showPopup({
-                message: result.error === "This issue is closed."
-                  ? "Oops! This issue is closed. You can answer in the next issue!"
-                  : "Oops! Your answer could not be sent; please try again.",
-                tone: "orange"
-              });
-            }
+          },
+
+          submitValues(values) {
+            return submitResponses({
+              issue: draft.issue,
+              page: pageNumber,
+              values
+            });
           }
         })}
 
