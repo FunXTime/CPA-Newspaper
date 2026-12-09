@@ -1,4 +1,12 @@
 {
+  "_meta": {
+    "version": "v1",
+    "flipArea": {
+      "x": 77.5, "y": 90,
+      "width": 22.5, "height": 10
+    }
+  },
+
   "heading": {
     "content": "Heading",
     "size": 4,

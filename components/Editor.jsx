@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MonacoEditor from "./MonacoEditor";
+
+const now = () => Math.floor(Date.now() / 1000);
 
 export default function Editor({ issue }) {
   const [position, setPosition] = useState({ x: 16, y: 16 });
   const [collapsed, setCollapsed] = useState(false);
+  const [published, setPublished] = useState(now);
+
+  useEffect(() => {
+    const id = setInterval(() => setPublished(now()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   function startMove(event) {
     const start = { px: event.clientX, py: event.clientY, ...position };
@@ -46,7 +54,7 @@ export default function Editor({ issue }) {
         <div className="h-96">
           <MonacoEditor
             language="json"
-            value={JSON.stringify(issue, null, 2)}
+            value={JSON.stringify({ ...issue, published }, null, 2)}
             readOnly
           />
         </div>

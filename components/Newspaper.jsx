@@ -111,7 +111,7 @@ export default function Newspaper({ issue, schema, lastIssue }) {
   function renameElement(oldName, newName) {
     if (!newName || newName === oldName) return;
     const elements = draft.pages[pageNumber - 1]?.elements ?? {};
-    if (newName in elements) return; // silently block collisions
+    if (newName in elements) return;
     setDraft((d) => ({
       ...d,
       pages: d.pages.map((page, i) => {
