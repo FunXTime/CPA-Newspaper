@@ -1,7 +1,7 @@
 import registry from "./registry";
 import { runAction } from "./actions";
+import { getHighlightClass } from "./highlight";
 
-const CANVAS_RATIO = 2969 / 2109;
 const GLOBAL_PROPERTIES = [
   "key",
   "className",
@@ -19,6 +19,7 @@ export default function renderElement(element, context = {}) {
   const Renderer = registry[type];
   if (!Renderer) throw new Error(`Unknown element type "${type}".`);
   const editor = context.editor;
+  const canvasRatio = context.canvasRatio;
   const global = {};
   const props = {};
 
@@ -31,22 +32,23 @@ export default function renderElement(element, context = {}) {
     "newspaper-element",
     "absolute",
     global.className,
-    !editor && context.highlight && "outline outline-2 outline-sky-400",
     editor && "cursor-move touch-none [&_*]:pointer-events-none",
-    editor && (editor.selected === id
-      ? "outline outline-2 outline-sky-400"
-      : "outline outline-1 outline-dashed outline-sky-400/50")
+    getHighlightClass({
+      editing: Boolean(editor),
+      highlight: context.highlight,
+      selected: editor?.selected === id
+    })
   ].filter(Boolean).join(" ");
 
   let height = global.height;
   if (global.width && global.aspectRatio) {
-    height = (global.width / global.aspectRatio) * CANVAS_RATIO;
+    height = (global.width / global.aspectRatio) * canvasRatio;
   }
 
   const style = {
     left: `${global.x}cqw`,
     top: `${global.y}cqh`,
-    rotate: `${global.rotation ?? 0}deg`
+    rotate: `${(context.baseAngle ?? 0) + (global.rotation ?? 0)}deg`
   };
   if (global.action && !editor) style.cursor = "pointer";
   if (global.width) style.width = `${global.width}cqw`;

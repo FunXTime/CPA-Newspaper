@@ -10,12 +10,10 @@ export default async function Home({ searchParams }) {
   const { lastIssue, palette } = await getLatest();
 
   for (const type of PAGE_TYPES) {
-    for (const flip of [false, true]) {
-      preload(pageImageUrl(palette, type, flip), {
-        as: "image",
-        fetchPriority: "high"
-      });
-    }
+    preload(pageImageUrl(palette, type), {
+      as: "image",
+      fetchPriority: "high"
+    });
   }
 
   const requestedIssue = Number(params.issue);

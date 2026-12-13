@@ -4,6 +4,7 @@ import {
   useEffect, useLayoutEffect, useRef, useState
 } from "react";
 import Dropdown from "@/components/ElementPicker";
+import { fillIssue } from "@/lib/data/defaults";
 
 async function copyText(text) {
   try {
@@ -37,11 +38,17 @@ function Detail({ label, value, isDefault }) {
   );
 }
 
+const NEWLINE_MARK = "↵";
+
 function EditableDetail({ label, value, onCommit }) {
-  const format = (value) => typeof value === "number" && Number.isInteger(value)
-    ? value.toFixed(1) : String(value);
+  const multiline = label === "content";
   const isNumber = typeof value === "number";
-    const [text, setText] = useState(format(value));
+  const format = (value) => {
+    if (typeof value === "number" && Number.isInteger(value)) return value.toFixed(1);
+    const text = String(value);
+    return multiline ? text.replaceAll("\n", NEWLINE_MARK) : text;
+  };
+  const [text, setText] = useState(format(value));
   const focused = useRef(false);
   useEffect(() => {
     if (!focused.current) setText(format(value));
@@ -54,7 +61,7 @@ function EditableDetail({ label, value, onCommit }) {
       const number = Number(raw);
       if (Number.isFinite(number)) onCommit(number);
     } else {
-      onCommit(raw);
+      onCommit(multiline ? raw.replaceAll(NEWLINE_MARK, "\n") : raw);
     }
   }
   function handleBlur() {
@@ -62,12 +69,30 @@ function EditableDetail({ label, value, onCommit }) {
     if (text.trim() === "") onCommit("");
     setText(format(value));
   }
+  function handleKeyDown(event) {
+    const input = event.currentTarget;
+    if (event.key === "Escape") {
+      input.blur();
+      return;
+    }
+    if (event.key !== "Enter") return;
+    if (!multiline) {
+      input.blur();
+      return;
+    }
+    event.preventDefault();
+    const { selectionStart: start, selectionEnd: end } = input;
+    const next = `${text.slice(0, start)}${NEWLINE_MARK}${text.slice(end)}`;
+    setText(next);
+    onCommit(next.replaceAll(NEWLINE_MARK, "\n"));
+    requestAnimationFrame(() => input.setSelectionRange(start + 1, start + 1));
+  }
 
   return (
     <label className="flex max-w-full items-center gap-1 rounded bg-base px-1.5 py-0.5 text-xs">
       <span className="text-faint">{label}</span>
       <input
-        className="min-w-0 border-b border-transparent bg-transparent text-ink outline-none focus:border-accent"
+        className="min-w-0 border-b border-transparent bg-transparent text-ink outline-none select-text focus:border-accent"
         style={{ width: `${Math.min(Math.max(text.length, 2) + 1, 48)}ch` }}
         value={text}
         inputMode={isNumber ? "decimal" : undefined}
@@ -75,14 +100,32 @@ function EditableDetail({ label, value, onCommit }) {
         onFocus={() => { focused.current = true; }}
         onChange={handleChange}
         onBlur={handleBlur}
-        onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
+        onKeyDown={handleKeyDown}
       />
     </label>
   );
 }
 
+const BUTTON_CLASS = "rounded border border-edge bg-panel-raised px-2 py-1 text-sm hover:border-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-edge";
+
+function ToolbarButton({ title, disabled, onClick, children }) {
+  return (
+    <button
+      type="button"
+      title={title}
+      disabled={disabled}
+      className={BUTTON_CLASS}
+      onClick={onClick}
+    >
+      {children}
+    </button>
+  );
+}
+
 export default function Toolbar({
-  issue, schema, pageNumber, setPageNumber, selected, setSelected, updateElement, addElement, renameElement, removeElement
+  issue, schema, pageNumber, setPageNumber, selected, setSelected,
+  updateElement, addElement, renameElement, removeElement,
+  addPage, removePage, rotated, setRotated
 }) {
   const [position, setPosition] = useState(null);
   const [copyStatus, setCopyStatus] = useState(null);
@@ -97,7 +140,7 @@ export default function Toolbar({
     });
   }, []);
   const element = selected ? issue.pages[pageNumber - 1]?.elements[selected] : null;
-  const defaults = element ? schema[element.type] ?? {} : {};
+  const defaults = element ? schema.elements[element.type] ?? {} : {};
   const detailKeys = element
     ? [...new Set([...Object.keys(defaults), ...Object.keys(element)])]
         .filter((key) => key !== "type")
@@ -118,7 +161,7 @@ export default function Toolbar({
     window.addEventListener("pointerup", up);
   }
   async function copyJSON() {
-    const stamped = { ...issue, published: Math.floor(Date.now() / 1000) };
+    const stamped = { ...fillIssue(issue, schema), published: Math.floor(Date.now() / 1000) };
     const ok = await copyText(JSON.stringify(stamped, null, 2));
     setCopyStatus(ok ? "Copied!" : "Copy failed");
     clearTimeout(timer.current);
@@ -129,39 +172,11 @@ export default function Toolbar({
     setPageNumber(target);
     setSelected(null);
   }
-  const actions = [
-    {
-      id: "prev-page",
-      label: "‹",
-      title: "Previous page",
-      disabled: pageNumber <= 1,
-      onClick: () => goToPage(pageNumber - 1),
-    },
-    {
-      id: "next-page",
-      label: "›",
-      title: "Next page",
-      disabled: pageNumber >= totalPages,
-      onClick: () => goToPage(pageNumber + 1),
-    },
-    {
-      id: "copy-json",
-      label: copyStatus ?? "Copy JSON",
-      onClick: copyJSON
-    },
-    {
-      id: "remove-element",
-      label: "Remove element",
-      title: "Remove selected element",
-      disabled: !selected,
-      onClick: () => removeElement(selected),
-    },
-  ];
 
   return (
     <div
       ref={ref}
-      className="fixed z-50 flex w-max max-w-[50vw] flex-col-reverse gap-1 rounded-lg border border-edge-strong bg-panel p-1 text-ink shadow-2xl"
+      className="fixed z-50 flex w-max max-w-[50vw] flex-col-reverse gap-1 rounded-lg border border-edge-strong bg-panel p-1 text-ink shadow-2xl select-none"
       style={{
         left: position?.x ?? 0,
         bottom: position?.bottom ?? 0,
@@ -187,7 +202,7 @@ export default function Toolbar({
         </div>
       )}
 
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         <div
           className="cursor-move touch-none select-none px-2 text-faint"
           onPointerDown={startMove}
@@ -195,21 +210,52 @@ export default function Toolbar({
         >
           ⋮⋮
         </div>
-        {actions.map((action) => (
-          <button
-            key={action.id}
-            title={action.title}
-            disabled={action.disabled}
-            className="rounded border border-edge bg-panel-raised px-2 py-1 text-sm hover:border-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-edge"
-            onClick={action.onClick}
-          >
-            {action.label}
-          </button>
-        ))}
-        <Dropdown schema={schema} onAdd={addElement} />
+        <ToolbarButton
+          title="Previous page"
+          disabled={pageNumber <= 1}
+          onClick={() => goToPage(pageNumber - 1)}
+        >
+          ‹
+        </ToolbarButton>
+        <ToolbarButton title="Add a page after this one" onClick={addPage}>
+          +
+        </ToolbarButton>
+        <ToolbarButton
+          title="Delete this page"
+          disabled={totalPages <= 1}
+          onClick={removePage}
+        >
+          −
+        </ToolbarButton>
+        <ToolbarButton
+          title="Next page"
+          disabled={pageNumber >= totalPages}
+          onClick={() => goToPage(pageNumber + 1)}
+        >
+          ›
+        </ToolbarButton>
+        <ToolbarButton title="Copy the issue JSON" onClick={copyJSON}>
+          {copyStatus ?? "Copy JSON"}
+        </ToolbarButton>
+        <Dropdown schema={schema.elements} onAdd={addElement} />
+        <ToolbarButton
+          title="Remove selected element"
+          disabled={!selected}
+          onClick={() => removeElement(selected)}
+        >
+          Remove element
+        </ToolbarButton>
         <span className="px-1 text-xs text-faint">
-          {pageNumber} / {totalPages}
+          Page {pageNumber} of {totalPages}
         </span>
+        <label className="flex items-center gap-1 px-1 text-xs text-faint">
+          <input
+            type="checkbox"
+            checked={rotated}
+            onChange={(e) => setRotated(e.target.checked)}
+          />
+          Rotated
+        </label>
       </div>
     </div>
   );

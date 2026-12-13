@@ -31,13 +31,13 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "CPA Newspaper",
-  description: "The official monthly newspaper at Club Penguin Armies",
+  title: "The Army Gazette",
+  description: "The monthly gazette at Club Penguin Armies",
   openGraph: {
-    title: "Club Penguin Armies - Newspaper",
-    description: "The official monthly newspaper at Club Penguin Armies.",
+    title: "The Army Gazette: The Club Penguin Armies Newspaper",
+    description: "The monthly gazette at cparmies.org. The original Club Penguin Armies newspaper.",
     url: siteURL,
-    siteName: "CPA Newspaper",
+    siteName: "The Army Gazette",
     images: [
       {
         url: "/icons/apple-icon.png",

@@ -1,28 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { renderPage } from "@/lib/render";
 import { submitResponses } from "@/lib/render/actions/submit";
+import { fillPage } from "@/lib/data/defaults";
+import { getCanvasStyle, getPageSize } from "@/lib/layout";
+import { DEFAULT_PAGE_TYPE } from "@/lib/palette";
 import { PopupHost } from "@/components/Popup";
 import Editor from "./Editor";
 import Toolbar from "./Toolbar";
+import FlipAreas from "./FlipAreas";
+import PageBase from "./PageBase";
+import NavigationMenu from "./NavigationMenu";
 
 function isValidPage(page, totalPages) {
   return Number.isInteger(page) && page >= 1 && page <= totalPages;
-}
-
-function withDefaults(page, schema) {
-  return {
-    ...page,
-    elements: Object.fromEntries(
-      Object.entries(page.elements).map(([name, element]) => [
-        name,
-        { ...schema[element.type], ...element }
-      ])
-    )
-  };
 }
 
 function applyPatch(element, patch) {
@@ -34,9 +27,7 @@ function applyPatch(element, patch) {
   return next;
 }
 
-const round = (n) => Math.round(n * 10) / 10;
-
-export default function Newspaper({ issue, schema, lastIssue }) {
+export default function Newspaper({ issue, schema, lastIssue, palette }) {
   const searchParams = useSearchParams();
   const requestedPage = Number(searchParams.get("page"));
   const highlight = searchParams.has("highlight");
@@ -44,16 +35,20 @@ export default function Newspaper({ issue, schema, lastIssue }) {
 
   const [draft, setDraft] = useState(issue);
   const [selected, setSelected] = useState(null);
+  const [rotated, setRotated] = useState(true);
   const canvasRef = useRef(null);
   const totalPages = draft.pages.length;
+  const { meta } = schema;
+  const baseAngle = editing && !rotated ? 0 : meta.baseRotation;
 
   const [pageNumber, setPageNumber] = useState(
     isValidPage(requestedPage, totalPages) ? requestedPage : 1
   );
 
+  const issuePageCount = issue.pages.length;
   useEffect(() => {
-    if (isValidPage(requestedPage, totalPages)) setPageNumber(requestedPage);
-  }, [requestedPage, totalPages]);
+    if (isValidPage(requestedPage, issuePageCount)) setPageNumber(requestedPage);
+  }, [requestedPage, issuePageCount]);
 
   useEffect(() => {
     if (!editing) return;
@@ -62,8 +57,40 @@ export default function Newspaper({ issue, schema, lastIssue }) {
   }, [editing, pageNumber]);
 
   const rawPage = draft.pages[pageNumber - 1];
-  const currentPage = { ...withDefaults(rawPage, schema), page: pageNumber };
+  const currentPage = { ...fillPage(rawPage, schema), page: pageNumber };
   const pageTypes = [...new Set(draft.pages.map((page) => page.type))];
+  const pageSize = getPageSize(meta, currentPage.type);
+  const canvasStyle = getCanvasStyle(pageSize);
+
+  function navigate(target) {
+    if (target === totalPages + 1) setPageNumber(1);
+    else if (isValidPage(target, totalPages)) setPageNumber(target);
+  }
+
+  function addPage() {
+    setDraft((d) => ({
+      ...d,
+      pages: [
+        ...d.pages.slice(0, pageNumber),
+        { type: DEFAULT_PAGE_TYPE, elements: {} },
+        ...d.pages.slice(pageNumber)
+      ]
+    }));
+    setPageNumber(pageNumber + 1);
+    setSelected(null);
+  }
+
+  function removePage() {
+    if (totalPages <= 1) return;
+    const hasElements = Object.keys(rawPage.elements).length > 0;
+    if (hasElements && !window.confirm(`Delete page ${pageNumber}?`)) return;
+    setDraft((d) => ({
+      ...d,
+      pages: d.pages.filter((_, i) => i !== pageNumber - 1)
+    }));
+    setPageNumber(Math.min(pageNumber, totalPages - 1));
+    setSelected(null);
+  }
 
   function updateElement(name, patch) {
     setDraft((d) => ({
@@ -83,7 +110,7 @@ export default function Newspaper({ issue, schema, lastIssue }) {
   }
 
   function addElement(type) {
-    const base = schema[type];
+    const base = schema.elements[type];
     if (!base) return;
     const existing = Object.keys(draft.pages[pageNumber - 1]?.elements ?? {});
     const name = (() => {
@@ -144,8 +171,8 @@ export default function Newspaper({ issue, schema, lastIssue }) {
     const start = {
       pointerX: event.clientX,
       pointerY: event.clientY,
-      x: element.x ?? schema[element.type]?.x ?? 0,
-      y: element.y ?? schema[element.type]?.y ?? 0
+      x: element.x ?? schema.elements[element.type]?.x ?? 0,
+      y: element.y ?? schema.elements[element.type]?.y ?? 0
     };
     const snap = (n) => Math.round(n * 2) / 2;
     const move = (e) => {
@@ -162,90 +189,94 @@ export default function Newspaper({ issue, schema, lastIssue }) {
     window.addEventListener("pointerup", up);
   }
 
+  const renderContext = {
+    page: currentPage,
+    canvasRatio: pageSize.width / pageSize.height,
+    baseAngle,
+    highlight,
+    inputsEnabled: draft.issue === lastIssue,
+    editor: editing ? { selected, startDrag } : null,
+    navigate,
+
+    async saveInput(keys) {
+      const values = {};
+      for (const key of keys) {
+        const input = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
+        if (!input) {
+          console.error(`Input "${key}" not found.`);
+          continue;
+        }
+        values[key] = input.value;
+      }
+      const ok = await submitResponses({
+        issue: draft.issue,
+        page: pageNumber,
+        values
+      });
+      if (!ok) return;
+      for (const key of keys) {
+        const input = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
+        if (input) input.value = "";
+      }
+    },
+
+    submitValues(values) {
+      return submitResponses({
+        issue: draft.issue,
+        page: pageNumber,
+        values
+      });
+    }
+  };
+
   return (
-    <div className="flex h-screen w-screen items-center justify-center overflow-hidden">
+    <div className="flex h-dvh w-dvw items-center justify-center overflow-hidden">
       <div
         ref={canvasRef}
         className="relative"
-        style={{
-          width: "min(100vw, calc(100vh * 2969 / 2109))",
-          height: "min(100vh, calc(100vw * 2109 / 2969))",
-          containerType: "size"
-        }}
+        style={canvasStyle}
         onPointerDown={(e) => {
           if (editing && e.target === e.currentTarget) setSelected(null);
         }}
       >
-        {pageTypes.map((type) => (
-          <Image
-            key={`preloader-${type}`}
-            src={`/pages/${type}.png`}
-            alt=""
-            width={2969}
-            height={2109}
-            priority
-            aria-hidden
-            className="absolute h-0 w-0 overflow-hidden opacity-0 pointer-events-none"
-          />
-        ))}
-
-        <Image
-          src={`/pages/${currentPage.type}.png`}
+        <PageBase
+          meta={meta}
+          palette={palette}
+          pageTypes={pageTypes}
+          type={currentPage.type}
           alt={`Issue ${draft.issue} Page ${pageNumber}`}
-          width={2969}
-          height={2109}
-          priority
-          className="pointer-events-none h-full w-full select-none"
+          baseAngle={baseAngle}
         />
 
-        {renderPage(currentPage, {
-          page: currentPage,
-          highlight,
-          inputsEnabled: draft.issue === lastIssue,
-          editor: editing ? { selected, startDrag } : null,
+        <FlipAreas
+          meta={meta}
+          baseAngle={baseAngle}
+          hasPrevious={pageNumber > 1}
+          onForward={() => navigate(pageNumber + 1)}
+          onReverse={() => navigate(pageNumber - 1)}
+          editing={editing}
+          highlight={highlight}
+        />
 
-          navigate(target) {
-            if (target === totalPages + 1) setPageNumber(1);
-            else if (isValidPage(target, totalPages)) setPageNumber(target);
-          },
+        {currentPage.type === "landing" && (
+          <NavigationMenu
+            items={schema.navigationMenu}
+            layout={meta.navigationMenu}
+            context={renderContext}
+            editing={editing}
+            highlight={highlight}
+            baseAngle={baseAngle}
+          />
+        )}
 
-          async saveInput(keys) {
-            const values = {};
-            for (const key of keys) {
-              const input = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
-              if (!input) {
-                console.error(`Input "${key}" not found.`);
-                continue;
-              }
-              values[key] = input.value;
-            }
-            const ok = await submitResponses({
-              issue: draft.issue,
-              page: pageNumber,
-              values
-            });
-            if (!ok) return;
-            for (const key of keys) {
-              const input = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
-              if (input) input.value = "";
-            }
-          },
-
-          submitValues(values) {
-            return submitResponses({
-              issue: draft.issue,
-              page: pageNumber,
-              values
-            });
-          }
-        })}
+        {renderPage(currentPage, renderContext)}
 
         <PopupHost />
       </div>
 
       {editing && (
         <>
-          <Editor issue={draft} />
+          <Editor issue={draft} schema={schema} />
           <Toolbar
             issue={draft}
             schema={schema}
@@ -257,6 +288,10 @@ export default function Newspaper({ issue, schema, lastIssue }) {
             addElement={addElement}
             removeElement={removeElement}
             renameElement={renameElement}
+            addPage={addPage}
+            removePage={removePage}
+            rotated={rotated}
+            setRotated={setRotated}
           />
         </>
       )}

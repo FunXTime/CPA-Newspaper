@@ -31,7 +31,7 @@ const INTERACTABLE_STYLE = `
 export function Heading({ content, size, color }) {
   return (
     <h1
-      className="font-burbank uppercase font-bold"
+      className="font-burbank uppercase font-bold whitespace-pre-line"
       style={{
         fontSize: `${size}cqw`,
         color: TEXT_COLORS[color] ?? color,
@@ -48,7 +48,7 @@ export function Heading({ content, size, color }) {
 export function Text({ content, size, color }) {
   return (
     <p
-      className="font-burbank font-bold"
+      className="font-burbank font-bold whitespace-pre-line"
       style={{
         fontSize: `${size}cqw`,
         color: TEXT_COLORS[color] ?? color
@@ -65,7 +65,7 @@ export function Image({ src, objectFit }) {
       src={src}
       alt=""
       fill
-      sizes="(max-width: 2969px) 100vw, 2969px"
+      unoptimized
       style={{ objectFit }}
     />
   );

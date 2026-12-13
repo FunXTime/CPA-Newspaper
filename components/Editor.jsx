@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { fillIssue } from "@/lib/data/defaults";
 import MonacoEditor from "./MonacoEditor";
 
 const now = () => Math.floor(Date.now() / 1000);
 
-export default function Editor({ issue }) {
+export default function Editor({ issue, schema }) {
   const [position, setPosition] = useState({ x: 16, y: 16 });
   const [collapsed, setCollapsed] = useState(false);
   const [published, setPublished] = useState(now);
@@ -54,7 +55,7 @@ export default function Editor({ issue }) {
         <div className="h-96">
           <MonacoEditor
             language="json"
-            value={JSON.stringify({ ...issue, published }, null, 2)}
+            value={JSON.stringify({ ...fillIssue(issue, schema), published }, null, 2)}
             readOnly
           />
         </div>

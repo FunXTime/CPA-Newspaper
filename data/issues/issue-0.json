@@ -1,54 +1,56 @@
 {
   "issue": 0,
-  "published": 1794762852,
+  "published": 1797162120,
   "schema": "v1",
   "pages": [
     {
       "type": "landing",
       "elements": {
-        "See More Inside": {
-          "type": "clickbox",
-          "action": "nextPage",
-          "x": 78.5,
-          "y": 90.5,
-          "width": 22.5,
-          "height": 10,
-          "rotation": -1
-        },
         "Featured Story Image": {
           "type": "image",
           "src": "https://cparmies.org/wp-content/uploads/2026/11/Screenshot_2026-11-14_19-27-35-e1794664772966.png",
           "objectFit": "cover",
-          "action": "nextPage",
+          "className": "",
+          "x": 22.5,
+          "y": 52.5,
           "width": 70,
           "height": 35,
-          "x": 22.5,
-          "y": 52.5
+          "rotation": 0,
+          "action": "page-2"
         },
         "Headline": {
           "type": "heading",
           "content": "Jojo Teri Couped",
+          "size": 4,
+          "color": "light",
+          "className": "",
           "x": 23,
-          "y": 79.5,
-          "color": "light"
+          "y": 81,
+          "rotation": 0
         },
         "Story 1": {
           "type": "text",
           "content": "Community in surprise: the Club Penguin Armies newspaper is live!",
-          "width": 27.5,
-          "height": 20,
-          "x": 8,
+          "size": 2.5,
+          "color": "dark",
+          "className": "",
+          "x": 4.5,
           "y": 27.5,
-          "size": 2.5
+          "rotation": 0,
+          "width": 27.5,
+          "height": 20
         },
         "Story 2": {
           "type": "text",
-          "width": 27.5,
-          "height": 20,
-          "x": 39,
-          "y": 27,
+          "content": "Reporting Guide now contains its own Table of Contents; reporters in surprise",
           "size": 2.5,
-          "content": "Reporting Guide now contains its own Table of Contents; reporters in surprise"
+          "color": "dark",
+          "className": "",
+          "x": 37.5,
+          "y": 27,
+          "rotation": 0,
+          "width": 27.5,
+          "height": 20
         },
         "image1": {
           "type": "image",
@@ -56,98 +58,77 @@
           "objectFit": "cover",
           "className": "",
           "x": 70,
-          "y": 26,
+          "y": 26.5,
           "width": 9,
           "height": 11,
-          "rotation": -1
-        },
-        "We Need You!": {
-          "type": "clickbox",
-          "action": "popup-blue-Looking for newspaper journalists! Check out #apply in the CPA Discord server.",
-          "x": 1.5,
-          "y": 6.5,
-          "width": 13,
-          "height": 12,
           "rotation": 0
         },
         "Ask Admins": {
           "type": "text",
-          "content": "ADMINS",
+          "content": "ASK THE",
           "size": 2.5,
           "color": "dark",
           "className": "",
-          "x": 80,
-          "y": 31,
-          "rotation": -1
+          "x": 80.5,
+          "y": 26.5,
+          "rotation": 0
         },
         "Ask Admins Text 1": {
           "type": "text",
-          "content": "Fun X Time asks the",
+          "content": "ADMINS TALK ON MAP WORK,",
           "size": 1.75,
           "color": "dark",
           "className": "",
           "x": 70,
-          "y": 40,
-          "rotation": -1
+          "y": 39,
+          "rotation": 0
         },
         "Ask Admins Text 2": {
           "type": "text",
-          "content": "admins a question",
+          "content": "TOURNAMENT HANDLING",
           "size": 1.75,
           "color": "dark",
           "className": "",
           "x": 70,
-          "y": 44,
-          "rotation": -1
+          "y": 43,
+          "rotation": 0
         },
         "text1": {
           "type": "text",
-          "content": "0",
+          "content": "Issue #0",
           "size": 1.75,
           "color": "dark",
           "className": "",
-          "x": 92.5,
-          "y": 14,
-          "rotation": -1
+          "x": 88.5,
+          "y": 19,
+          "rotation": 0
         },
-        "text2": {
+        "Subtitle": {
           "type": "text",
           "content": "This is a sample edition",
           "size": 1.75,
           "color": "dark",
           "className": "",
-          "x": 70,
-          "y": 19.5,
-          "rotation": -1
+          "x": 2,
+          "y": 21,
+          "rotation": 0
         }
       }
     },
     {
       "type": "regular",
       "elements": {
-        "Headline": {
-          "type": "heading",
-          "content": "Riddles",
-          "x": 7.5,
-          "y": 27.5
-        },
         "Input": {
           "type": "input",
           "key": "answer",
           "placeholder": "Enter your answer",
           "size": 1.75,
+          "className": "",
+          "x": 2,
+          "y": 46,
           "width": 27,
           "height": 5,
-          "x": 7.5,
-          "y": 64.5
-        },
-        "See More Inside": {
-          "type": "clickbox",
-          "action": "nextPage",
-          "x": 77.5,
-          "y": 90,
-          "width": 22.5,
-          "height": 7.5
+          "rotation": 0
         },
         "text1": {
           "type": "text",
@@ -155,20 +136,20 @@
           "size": 1.75,
           "color": "dark",
           "className": "",
-          "x": 7.5,
-          "y": 36.5,
-          "rotation": -1
+          "x": 2,
+          "y": 15,
+          "rotation": 0
         },
         "button1": {
           "type": "button",
           "label": "Submit!",
           "action": "saveInput-name,answer",
           "className": "",
-          "x": 35,
-          "y": 64,
+          "x": 30,
+          "y": 45,
           "width": 10,
           "height": 5,
-          "rotation": -1
+          "rotation": 0
         },
         "text2": {
           "type": "text",
@@ -176,9 +157,9 @@
           "size": 1.75,
           "color": "dark",
           "className": "",
-          "x": 7.5,
-          "y": 41,
-          "rotation": -1
+          "x": 2,
+          "y": 20,
+          "rotation": 0
         },
         "text3": {
           "type": "text",
@@ -186,9 +167,9 @@
           "size": 1.75,
           "color": "dark",
           "className": "",
-          "x": 7.5,
-          "y": 45.5,
-          "rotation": -1
+          "x": 2,
+          "y": 25.5,
+          "rotation": 0
         },
         "text4": {
           "type": "text",
@@ -196,9 +177,9 @@
           "size": 1.75,
           "color": "dark",
           "className": "",
-          "x": 7.5,
-          "y": 49.5,
-          "rotation": -1
+          "x": 2,
+          "y": 30.5,
+          "rotation": 0
         },
         "text5": {
           "type": "text",
@@ -206,9 +187,9 @@
           "size": 1.75,
           "color": "dark",
           "className": "",
-          "x": 7.5,
-          "y": 54.5,
-          "rotation": -1
+          "x": 2,
+          "y": 36,
+          "rotation": 0
         },
         "input1": {
           "type": "input",
@@ -216,42 +197,53 @@
           "placeholder": "Enter your name",
           "size": 1.25,
           "className": "",
-          "x": 7.5,
-          "y": 62,
+          "x": 2,
+          "y": 43.5,
           "width": 15,
           "height": 3,
-          "rotation": -1
+          "rotation": 0
         },
         "image1": {
           "type": "image",
           "src": "https://cparmies.org/wp-content/uploads/2026/11/Reporter-of-the-Month-October-2026-scaled.png",
           "objectFit": "contain",
           "className": "",
-          "x": 57.5,
-          "y": 35,
+          "x": 58.5,
+          "y": 22.5,
           "width": 30,
           "height": 50,
-          "rotation": -1
+          "rotation": 0
         },
         "A Random Picture": {
           "type": "heading",
           "content": "A Random Picture",
-          "size": 4,
-          "color": "dark",
+          "size": 2,
+          "color": "light",
           "className": "",
-          "x": 53,
-          "y": 26,
-          "rotation": -1
+          "x": 62.5,
+          "y": 5,
+          "rotation": 0
         },
         "button2": {
           "type": "button",
           "label": "Submit something",
-          "x": 19,
-          "y": 75,
+          "action": "inputPopup-orange-riddleSubmission-Submit a riddle.",
+          "className": "",
+          "x": 10.5,
+          "y": 53.5,
           "width": 15,
           "height": 5,
-          "rotation": -1,
-          "action": "inputPopup-orange-riddleSubmission-Submit a riddle."
+          "rotation": 0
+        },
+        "Riddles": {
+          "type": "heading",
+          "content": "Riddles",
+          "size": 2,
+          "color": "light",
+          "className": "",
+          "x": 19.5,
+          "y": 6.5,
+          "rotation": 0
         }
       }
     }

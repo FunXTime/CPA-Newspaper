@@ -1,58 +1,97 @@
 {
-  "_meta": {
+  "meta": {
     "version": "v1",
-    "flipArea": {
-      "x": 77.5, "y": 90,
-      "width": 22.5, "height": 10
+    "baseRotation": -1,
+    "pages": {
+      "landing": { "width": 1178, "height": 830 },
+      "regular": { "width": 1465, "height": 852 }
+    },
+    "flipForwardArea": {
+      "x": 87.25, "y": 78.25,
+      "width": 10, "height": 20
+    },
+    "flipReverseArea": {
+      "x": 0.25, "y": 78.5,
+      "width": 10, "height": 20
+    },
+    "fold": {
+      "idle": { "width": 4, "height": 7.96, "strokeWidth": 10 },
+      "hover": { "width": 7, "height": 13.94, "strokeWidth": 10 },
+      "inset": { "x": 0, "y": 0 },
+      "behindColor": "#efefef",
+      "paperColor": "#ffffff",
+      "strokeColor": "#000000"
+    },
+    "navigationMenu": {
+      "x": 3, "y": 57.5,
+      "width": 17.5,
+      "size": 1.5,
+      "color": "#676767",
+      "rotation": 0
     }
   },
-
-  "heading": {
-    "content": "Heading",
-    "size": 4,
-    "color": "dark",
-    "className": "",
-    "x": 45, "y": 45,
-    "rotation": -1
+  "navigationMenu": {
+    "Riddles": "page-2",
+    "Next Page": "nextPage"
   },
-  "text": {
-    "content": "Some interesting text",
-    "size": 1.75,
-    "color": "dark",
-    "className": "",
-    "x": 45, "y": 45,
-    "rotation": -1
-  },
-  "image": {
-    "src": "",
-    "objectFit": "cover",
-    "className": "",
-    "x": 45, "y": 45,
-    "width": 10, "height": 10,
-    "rotation": -1
-  },
-  "input": {
-    "key": "",
-    "placeholder": "",
-    "size": 1.75,
-    "className": "",
-    "x": 45, "y": 49,
-    "width": 10, "height": 2,
-    "rotation": -1
-  },
-  "button": {
-    "label": "",
-    "action": "",
-    "className": "",
-    "x": 45, "y": 47.5,
-    "width": 10, "height": 5,
-    "rotation": -1
-  },
-  "clickbox": {
-    "action": "",
-    "className": "",
-    "x": 45, "y": 45,
-    "width": 10, "height": 10,
-    "rotation": 0
+  "elements": {
+    "heading": {
+      "content": "Heading",
+      "size": 4,
+      "color": "dark",
+      "className": "",
+      "x": 45, "y": 45,
+      "rotation": 0
+    },
+    "text": {
+      "content": "Some interesting text",
+      "size": 1.75,
+      "color": "dark",
+      "className": "",
+      "x": 45, "y": 45,
+      "rotation": 0
+    },
+    "image": {
+      "src": "",
+      "objectFit": "cover",
+      "className": "",
+      "x": 45, "y": 45,
+      "width": 10, "height": 10,
+      "rotation": 0
+    },
+    "input": {
+      "key": "",
+      "placeholder": "",
+      "size": 1.75,
+      "className": "",
+      "x": 45, "y": 49,
+      "width": 10, "height": 2,
+      "rotation": 0
+    },
+    "button": {
+      "label": "",
+      "action": "",
+      "className": "",
+      "x": 45, "y": 47.5,
+      "width": 10, "height": 5,
+      "rotation": 0
+    },
+    "shortcut": {
+      "content": "Shortcut",
+      "destination": 1,
+      "size": 1.75,
+      "color": "#676767",
+      "className": "",
+      "x": 45, "y": 45,
+      "width": 20, "height": 4,
+      "rotation": 0
+    },
+    "clickbox": {
+      "action": "",
+      "className": "",
+      "x": 45, "y": 45,
+      "width": 10, "height": 10,
+      "rotation": 0
+    }
   }
 }

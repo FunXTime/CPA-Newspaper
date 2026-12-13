@@ -39,7 +39,7 @@ export default function Dropdown({ schema, onAdd }) {
             Select an element type
           </p>
           <ul className="p-1">
-            {Object.keys(schema).filter((t) => !t.startsWith("_")).map((type) => (
+            {Object.keys(schema).map((type) => (
               <li key={type}>
                 <button
                   onClick={() => handleAdd(type)}
