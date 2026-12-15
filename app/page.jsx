@@ -1,8 +1,7 @@
 import { preload } from "react-dom";
-import { getIssue, getSchema, getLatest } from "@/lib/data";
-import { validatePage } from "@/lib/data/validation";
-import { PAGE_TYPES, pageImageUrl } from "@/lib/palette";
-import Newspaper from "@/components/Newspaper";
+import { getIssue, getSchema, getLatest, validatePage } from "@/lib/data";
+import { PAGE_TYPES, pageImageUrl } from "@/lib";
+import Newspaper from "@/components/newspaper/Newspaper";
 import EmbedCompatibility from "@/components/EmbedCompatibility";
 
 export default async function Home({ searchParams }) {

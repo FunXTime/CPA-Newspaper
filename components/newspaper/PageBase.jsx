@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { getBleed, getPageSize } from "@/lib/layout";
-import { pageImageUrl } from "@/lib/palette";
+import { getBleed, getPageSize, pageImageUrl } from "@/lib";
 
+// The page image is not rotated here: the whole newspaper is rotated by its
+// parent. `baseAngle` is only used to size the edge bleed that hides the gaps
+// a rotation would otherwise expose.
 export default function PageBase({ meta, palette, pageTypes, type, alt, baseAngle }) {
   const size = getPageSize(meta, type);
   const src = pageImageUrl(palette, type);
@@ -26,10 +28,7 @@ export default function PageBase({ meta, palette, pageTypes, type, alt, baseAngl
         );
       })}
 
-      <div
-        className="pointer-events-none absolute inset-0 select-none"
-        style={{ rotate: `${baseAngle}deg` }}
-      >
+      <div className="pointer-events-none absolute inset-0 select-none">
         <div
           aria-hidden
           className="absolute"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fillIssue } from "@/lib/data/defaults";
+import { fillIssue } from "@/lib";
 import MonacoEditor from "./MonacoEditor";
 
 const now = () => Math.floor(Date.now() / 1000);

@@ -1,17 +1,8 @@
 "use client";
 
 import NextImage from "next/image";
-import { runAction } from "@/lib/render/actions";
+import { getHeadingOutlineColor, getTextColor, runAction } from "@/lib";
 
-const TEXT_COLORS = {
-  dark: "#333333",
-  light: "#ececec"
-}
-const HEADING_STROKES = {
-  light: "#444444",
-  dark: "#cccccc"
-};
-const DEFAULT_STROKE = HEADING_STROKES["light"];
 const INTERACTABLE_STYLE = `
   h-full
   w-full
@@ -22,20 +13,21 @@ const INTERACTABLE_STYLE = `
   bg-[#f4e5bd]
   px-[0.5em]
   py-[0.5em]
-  font-burbank
   text-[#3b2a1a]
   truncate
   outline-none
 `;
 
-export function Heading({ content, size, color }) {
+export function Heading({ content, size, color, textAlign, context }) {
+  const palette = context?.palette;
   return (
     <h1
-      className="font-burbank uppercase font-bold whitespace-pre-line"
+      className="uppercase font-bold whitespace-pre-line"
       style={{
         fontSize: `${size}cqw`,
-        color: TEXT_COLORS[color] ?? color,
-        WebkitTextStroke: `0.2em ${HEADING_STROKES[color] ?? DEFAULT_STROKE}`,
+        textAlign,
+        color: getTextColor(palette, color),
+        WebkitTextStroke: `0.2em ${getHeadingOutlineColor(palette, color)}`,
         paintOrder: "stroke fill",
         strokeLinejoin: "round"
       }}
@@ -45,13 +37,14 @@ export function Heading({ content, size, color }) {
   );
 }
 
-export function Text({ content, size, color }) {
+export function Text({ content, size, color, textAlign, context }) {
   return (
     <p
-      className="font-burbank font-bold whitespace-pre-line"
+      className="font-bold whitespace-pre-line"
       style={{
         fontSize: `${size}cqw`,
-        color: TEXT_COLORS[color] ?? color
+        textAlign,
+        color: getTextColor(context?.palette, color)
       }}
     >
       {content}
@@ -77,7 +70,7 @@ export function Button({ label, size, disabled, onClick }) {
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="paper-button font-burbank truncate"
+      className="paper-button truncate"
       style={{ fontSize: `${size}cqw` }}
     >
       {label}
@@ -113,3 +106,12 @@ export function Clickbox({ action, context }) {
     />
   );
 }
+
+export const registry = {
+  heading: Heading,
+  text: Text,
+  image: Image,
+  input: Input,
+  button: Button,
+  clickbox: Clickbox
+};

@@ -4,7 +4,7 @@ import {
   useEffect, useLayoutEffect, useRef, useState
 } from "react";
 import Dropdown from "@/components/ElementPicker";
-import { fillIssue } from "@/lib/data/defaults";
+import { fillIssue } from "@/lib";
 
 async function copyText(text) {
   try {
@@ -124,7 +124,7 @@ function ToolbarButton({ title, disabled, onClick, children }) {
 
 export default function Toolbar({
   issue, schema, pageNumber, setPageNumber, selected, setSelected,
-  updateElement, addElement, renameElement, removeElement,
+  selectedTitle, updatePage, updateElement, addElement, renameElement, removeElement,
   addPage, removePage, rotated, setRotated
 }) {
   const [position, setPosition] = useState(null);
@@ -183,6 +183,35 @@ export default function Toolbar({
         visibility: position ? "visible" : "hidden",
       }}
     >
+      {selectedTitle && (
+        <div className="flex flex-wrap gap-1 border-t border-edge pt-1">
+          <Detail label="name" value={selectedTitle} />
+          <Detail label="type" value="page title" />
+          <EditableDetail
+            key={`${pageNumber}:${selectedTitle}`}
+            label="content"
+            value={issue.pages[pageNumber - 1]?.[selectedTitle] ?? ""}
+            onCommit={(value) => updatePage({ [selectedTitle]: value })}
+          />
+          <label className="flex items-center gap-1 rounded bg-base px-1.5 py-0.5 text-xs">
+            <span className="text-faint">textAlign</span>
+            <select
+              className="bg-transparent text-ink outline-none"
+              value={
+                issue.pages[pageNumber - 1]?.[`${selectedTitle}Align`] ??
+                schema.meta.pageTitles?.[issue.pages[pageNumber - 1]?.type]?.[selectedTitle]?.textAlign ??
+                "left"
+              }
+              onChange={(e) => updatePage({ [`${selectedTitle}Align`]: e.target.value })}
+            >
+              {["left", "center", "right"].map((align) => (
+                <option key={align} value={align} className="bg-panel">{align}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+
       {element && (
         <div className="flex flex-wrap gap-1 border-t border-edge pt-1">
           <EditableDetail
@@ -228,9 +257,8 @@ export default function Toolbar({
           −
         </ToolbarButton>
         <ToolbarButton
-          title="Next page"
-          disabled={pageNumber >= totalPages}
-          onClick={() => goToPage(pageNumber + 1)}
+          title="Next page (wraps to the first page)"
+          onClick={() => goToPage(pageNumber >= totalPages ? 1 : pageNumber + 1)}
         >
           ›
         </ToolbarButton>

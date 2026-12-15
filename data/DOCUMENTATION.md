@@ -27,6 +27,8 @@ An issue has this shape:
   "pages": [
     {
       "type": "landing",       // "landing" or "regular"
+      "title1": "",            // Page title (regular pages only), see "Page Titles"
+      "title2": "",
       "elements": {
         "Headline": { "type": "heading", "content": "Hello" }
       }
@@ -36,6 +38,12 @@ An issue has this shape:
 ```
 
 Each key inside `elements` is a unique name for that element within its page.
+
+## Page Titles
+
+Regular pages have two page titles, `title1` and `title2`, written next to `type`. They are part of the page itself (like folds and flip areas), not elements, so they are not listed under `elements`. Their position, size and color are set by the schema's `meta.pageTitles`, and they are drawn like headings. An empty title is not shown. In the editor, click a title to select it; only its text can be edited, not its position.
+
+`title1Align` / `title2Align` set each title's alignment (`left`, `center`, `right`). Text wrapped in { } is shown in a darker color without the braces.
 
 ## Elements
 
@@ -50,7 +58,8 @@ Creates a heading with written content. A line break in content is stored as `\n
 {
   "content": "",               // The display text
   "size": 4,                   // The font size
-  "color": "dark"              // "dark", "light", or any CSS color
+  "color": "dark",             // "dark", "light", or any CSS color
+  "textAlign": "left"          // "left", "center" or "right"; needs a width to be visible
 }
 ```
 
@@ -61,6 +70,7 @@ Creates a textbox with written content. A line break in content is stored as `\n
 {
   "content": "",               // The display text
   "size": 1.75,                // The font size
+  "width": 50,                 // The width of the text box
   "color": "dark"              // "dark", "light", or any CSS color
 }
 ```
@@ -123,7 +133,7 @@ These properties can be used across all elements. The defaults for each property
 **`width`:** Sets the width in percentage of the page
 **`height`:** Sets the height in percentage of the page
 **`aspectRatio`:** Optional; when set together with `width`, the height is calculated from the width and this ratio (width divided by height), overriding `height`
-**`rotation`**: Sets the rotation of an element in degrees, relative to the newspaper's base angle. 0 (the default) means the element sits at the same angle as the newspaper
+**`rotation`**: Sets the rotation of an element in degrees, added on top of the newspaper's base angle. 0 (the default) means the element sits at the same angle as the newspaper
 
 ### List of Global Actions for Elements
 These actions may be used in the `action` property where applicable.
@@ -149,7 +159,10 @@ Schemas live in `/data/schemas/` and are referenced by an issue's `schema` prope
       "regular": { "width": 1465, "height": 852 }
     },
     "flipForwardArea": { "x": 77.5, "y": 90, "width": 22.5, "height": 10 },
-    "flipReverseArea": { "x": 0, "y": 90, "width": 22.5, "height": 10 }
+    "landingFlipForwardArea": { "x": 77.5, "y": 90, "width": 22.5, "height": 10 },
+    "flipReverseArea": { "x": 0, "y": 90, "width": 22.5, "height": 10 },
+    "fold": { "idle": { "…": "…" }, "hover": { "…": "…" }, "inset": { "…": "…" }, "landingForward": { "…": "…" } },
+    "pageTitles": { "regular": { "title1": { "…": "…" }, "title2": { "…": "…" } } }
   },
   "navigationMenu": { … },
   "elements": {
@@ -161,12 +174,23 @@ Schemas live in `/data/schemas/` and are referenced by an issue's `schema` prope
 ### Meta
 
 **`version`:** The schema's version name
-**`baseRotation`**: Rotates the newspaper base image, in degrees; elements placed on the image are not affected. The gaps this exposes at the edges are filled automatically by stretching the image's outermost pixels
+**`baseRotation`**: Rotates the entire newspaper (base image and everything on it) around its centre, in degrees. Elements keep their placement and size; their own `rotation` is added on top. The gaps this exposes at the edges are filled automatically by stretching the image's outermost pixels
 **`canvas`:** The pixel dimensions of the page images; their ratio is the aspect ratio of the newspaper
 **`flipForwardArea`:** The area (in percentages of the page) that takes the reader to the next page when clicked; on the last page, it returns to the first page
+**`landingFlipForwardArea`:** Like `flipForwardArea`, but used only on the landing page, which has its own fold shape
 **`flipReverseArea`:** The area (in percentages of the page) that takes the reader to the previous page when clicked; it is not available on the first page
+**`fold`:** Sizes (`width`/`height` in `cqw`, `strokeWidth`) of the page-flip fold when idle and on hover, and its `inset` from the bottom corner. `fold.landingForward` has the same shape and configures the landing page's forward fold. Fold colors come from the palette (see below)
+**`pageTitles`:** For each page type that has page titles, the `size`, `color`, `x`, `y` and `rotation` of `title1` and `title2`
 
 Flip areas sit underneath all elements, so an element placed over a flip area takes priority. Flip areas are disabled in the editor.
+
+### Palette Colors
+
+Text colors, heading outline colors and fold colors depend on the issue's palette and are hard-coded per palette in `PALETTE_THEMES` in `/lib/palette.js`:
+
+**`text`:** The fill for `"dark"` and `"light"` text (Text elements, headings, page titles)
+**`headingOutline`:** The outline around heading text for `"dark"` and `"light"`
+**`fold`:** `paperColor`, `behindColor` and `strokeColor` of the folds
 
 ### Navigation Menu
 
@@ -212,5 +236,6 @@ These options can be added to the newspaper's address as query parameters.
 
 **`?issue=[n]`:** Opens issue `n` instead of the latest issue
 **`?page=[n]`:** Opens page `n` of the issue
+**`?angle=[n]`:** Rotates the whole newspaper by `n` degrees, overriding the schema's `baseRotation`
 **`?highlight`:** Outlines every element, which helps with finding them
 **`?editor`:** Opens the editor: drag elements to move them, edit their properties from the toolbar, and use "Copy JSON" to copy the finished issue data

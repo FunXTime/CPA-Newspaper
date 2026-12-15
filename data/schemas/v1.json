@@ -6,39 +6,58 @@
       "landing": { "width": 1178, "height": 830 },
       "regular": { "width": 1465, "height": 852 }
     },
+    "landingFlipForwardArea": {
+      "x": 88.75, "y": 76.75,
+      "width": 10, "height": 21
+    },
     "flipForwardArea": {
-      "x": 87.25, "y": 78.25,
-      "width": 10, "height": 20
+      "x": 89.25, "y": 74,
+      "width": 8, "height": 24.5
     },
     "flipReverseArea": {
-      "x": 0.25, "y": 78.5,
-      "width": 10, "height": 20
+      "x": 0, "y": 74,
+      "width": 8, "height": 24.5
     },
     "fold": {
       "idle": { "width": 4, "height": 7.96, "strokeWidth": 10 },
       "hover": { "width": 7, "height": 13.94, "strokeWidth": 10 },
       "inset": { "x": 0, "y": 0 },
-      "behindColor": "#efefef",
-      "paperColor": "#ffffff",
-      "strokeColor": "#000000"
+      "landingForward": {
+        "idle": { "width": 4.16, "height": 7.96, "strokeWidth": 10 },
+        "hover": { "width": 9.4, "height": 13.94, "strokeWidth": 10 },
+        "inset": { "x": 0, "y": 0 }
+      }
+    },
+    "pageTitles": {
+      "regular": {
+        "title1": { "size": 2, "x": 2.5, "y": 5.75, "width": 43.75, "height": 5, "textAlign": "center", "rotation": 0 },
+        "title2": { "size": 2, "x": 50.5, "y": 5.75, "width": 43.75, "height": 5, "textAlign": "center", "rotation": 0 }
+      }
     },
     "navigationMenu": {
-      "x": 3, "y": 57.5,
+      "x": 3, "y": 56,
       "width": 17.5,
       "size": 1.5,
-      "color": "#676767",
+      "color": "dark",
       "rotation": 0
     }
   },
   "navigationMenu": {
-    "Riddles": "page-2",
-    "Next Page": "nextPage"
+    "Featured Story": "page-2",
+    "Bonus Feature": "page-3",
+    "Editorial": "page-4",
+    "Ask the Admins": "page-5",
+    "What's Up Armies": "page-6",
+    "Community Outreach": "page-7",
+    "Events & Riddles": "page-8",
+    "Creative Corner": "page-9"
   },
   "elements": {
     "heading": {
       "content": "Heading",
       "size": 4,
       "color": "dark",
+      "textAlign": "left",
       "className": "",
       "x": 45, "y": 45,
       "rotation": 0
@@ -47,8 +66,10 @@
       "content": "Some interesting text",
       "size": 1.75,
       "color": "dark",
+      "textAlign": "left",
       "className": "",
       "x": 45, "y": 45,
+      "width": 50,
       "rotation": 0
     },
     "image": {
@@ -81,6 +102,7 @@
       "destination": 1,
       "size": 1.75,
       "color": "#676767",
+      "textAlign": "left",
       "className": "",
       "x": 45, "y": 45,
       "width": 20, "height": 4,

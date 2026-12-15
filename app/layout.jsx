@@ -24,6 +24,22 @@ const burbank = localFont({
   variable: "--font-burbank",
 });
 
+const myriad = localFont({
+  src: [
+    {
+      path: "../public/fonts/MyriadPro-Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/MyriadPro-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-myriad",
+});
+
 const siteURL = "https://cpa-newspaper.vercel.app";
 
 export const viewport = {
@@ -58,7 +74,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${akira.variable} ${burbank.variable} antialiased`}>
+      <body className={`${akira.variable} ${burbank.variable} ${myriad.variable} antialiased`}>
         <div className="min-h-full flex flex-col overflow-hidden bg-base">
           <main>
             {children}

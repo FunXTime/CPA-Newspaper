@@ -1,4 +1,4 @@
-import registry from "./registry";
+import { registry } from "@/components/newspaper/elements";
 import { runAction } from "./actions";
 import { getHighlightClass } from "./highlight";
 
@@ -13,8 +13,9 @@ const GLOBAL_PROPERTIES = [
   "y",
   "rotation"
 ];
+const FONT_CLASS = /(^|\s)(akira|burbank|myriad)(\s|$)/;
 
-export default function renderElement(element, context = {}) {
+export function renderElement(element, context = {}) {
   const { id, type, ...elementData } = element;
   const Renderer = registry[type];
   if (!Renderer) throw new Error(`Unknown element type "${type}".`);
@@ -31,6 +32,8 @@ export default function renderElement(element, context = {}) {
   const className = [
     "newspaper-element",
     "absolute",
+    FONT_CLASS.test(global.className ?? "") ? null : type === "heading" ? "burbank" : "myriad",
+    global.className,
     global.className,
     editor && "cursor-move touch-none [&_*]:pointer-events-none",
     getHighlightClass({
@@ -45,10 +48,12 @@ export default function renderElement(element, context = {}) {
     height = (global.width / global.aspectRatio) * canvasRatio;
   }
 
+  // The base angle is applied once, to the whole newspaper. An element's own
+  // rotation stacks on top of it through the rotated parent.
   const style = {
     left: `${global.x}cqw`,
     top: `${global.y}cqh`,
-    rotate: `${(context.baseAngle ?? 0) + (global.rotation ?? 0)}deg`
+    rotate: `${global.rotation ?? 0}deg`
   };
   if (global.action && !editor) style.cursor = "pointer";
   if (global.width) style.width = `${global.width}cqw`;
@@ -74,5 +79,14 @@ export default function renderElement(element, context = {}) {
         context={context}
       />
     </div>
+  );
+}
+
+export function renderPage(page, context = {}) {
+  return Object.entries(page.elements).map(([id, element]) =>
+    renderElement({
+      id,
+      ...element
+    }, context)
   );
 }
