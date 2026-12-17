@@ -23,8 +23,8 @@
       "hover": { "width": 7, "height": 13.94, "strokeWidth": 10 },
       "inset": { "x": 0, "y": 0 },
       "landingForward": {
-        "idle": { "width": 4.16, "height": 7.96, "strokeWidth": 10 },
-        "hover": { "width": 9.4, "height": 13.94, "strokeWidth": 10 },
+        "idle": { "width": 4.16, "height": 7.96, "strokeWidth": 15 },
+        "hover": { "width": 9.4, "height": 13.94, "strokeWidth": 15 },
         "inset": { "x": 0, "y": 0 }
       }
     },
@@ -42,16 +42,6 @@
       "rotation": 0
     }
   },
-  "navigationMenu": {
-    "Featured Story": "page-2",
-    "Bonus Feature": "page-3",
-    "Editorial": "page-4",
-    "Ask the Admins": "page-5",
-    "What's Up Armies": "page-6",
-    "Community Outreach": "page-7",
-    "Events & Riddles": "page-8",
-    "Creative Corner": "page-9"
-  },
   "elements": {
     "heading": {
       "content": "Heading",
@@ -68,8 +58,8 @@
       "color": "dark",
       "textAlign": "left",
       "className": "",
-      "x": 45, "y": 45,
-      "width": 50,
+      "x": 39.5, "y": 47.5,
+      "width": 21,
       "rotation": 0
     },
     "image": {
@@ -95,17 +85,6 @@
       "className": "",
       "x": 45, "y": 47.5,
       "width": 10, "height": 5,
-      "rotation": 0
-    },
-    "shortcut": {
-      "content": "Shortcut",
-      "destination": 1,
-      "size": 1.75,
-      "color": "#676767",
-      "textAlign": "left",
-      "className": "",
-      "x": 45, "y": 45,
-      "width": 20, "height": 4,
       "rotation": 0
     },
     "clickbox": {

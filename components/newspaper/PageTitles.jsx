@@ -6,14 +6,9 @@ const TITLE_COLOR = "#999999";
 const BRACE_COLOR = "#3d3d3d";
 const PLACEHOLDER = "No Page Title";
 
-// Text inside { } is recolored; the braces themselves are not shown.
-function renderTitle(text) {
-  return text.split(/(\{[^{}]*\})/).map((part, index) =>
-    /^\{[^{}]*\}$/.test(part)
-      ? <span key={index} style={{ color: BRACE_COLOR }}>{part.slice(1, -1)}</span>
-      : part
-  );
-}
+// Text inside { } is recolored (braces hidden); everything else is HTML.
+const toHtml = (text) =>
+  text.replace(/\{([^{}]*)\}/g, `<span style="color:${BRACE_COLOR}">$1</span>`);
 
 // Page titles belong to the page itself (like folds and flip areas), not to
 // its elements. Their box and size come from schema.meta.pageTitles.
@@ -48,16 +43,15 @@ export default function PageTitles({
         onPointerDown={editing ? (event) => onSelect(key, event) : undefined}
       >
         <h1
-          className="burbank h-full w-full overflow-hidden font-bold whitespace-pre-line"
+          className="burbank h-full w-full overflow-hidden font-bold uppercase whitespace-pre-line"
           style={{
             fontSize: `${size}cqw`,
             color: TITLE_COLOR,
             textAlign,
             opacity: text === "" ? 0.5 : undefined
           }}
-        >
-          {text === "" ? PLACEHOLDER : renderTitle(text)}
-        </h1>
+          dangerouslySetInnerHTML={{ __html: text === "" ? PLACEHOLDER : toHtml(text) }}
+        />
       </div>
     );
   });

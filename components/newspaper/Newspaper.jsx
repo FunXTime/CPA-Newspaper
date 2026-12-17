@@ -312,7 +312,7 @@ export default function Newspaper({ issue, schema, lastIssue, palette }) {
 
           {currentPage.type === "landing" && (
             <NavigationMenu
-              items={schema.navigationMenu}
+              items={draft.navigationMenu ?? {}}
               layout={meta.navigationMenu}
               context={renderContext}
               editing={editing}

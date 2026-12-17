@@ -101,7 +101,7 @@ export function PopupHost() {
       {/* Oversized so the dimmed backdrop still covers everything when the page is rotated */}
       <div className="absolute bg-black/45" style={{ inset: "-100%" }} />
       <div
-        className="font-myriad relative text-center select-none"
+        className="font-burbank relative text-center select-none"
         style={{
           width: "50cqw",
           borderRadius: "2.5cqw",
@@ -133,7 +133,7 @@ export function PopupHost() {
             maxLength={popup.input.maxLength ?? 500}
             placeholder={popup.input.placeholder}
             spellCheck={false}
-            className="font-myriad font-bold block w-full outline-none truncate"
+            className="font-burbank font-bold block w-full outline-none truncate"
             style={{
               marginTop: "3cqw",
               padding: "1cqw 1.5cqw",
@@ -163,7 +163,7 @@ export function PopupHost() {
               <button
                 key={button.label + index}
                 disabled={isDisabled(button)}
-                className="font-myriad font-bold text-white cursor-pointer outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                className="font-burbank font-bold text-white cursor-pointer outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 style={{
                   minWidth: "20cqw",
                   padding: "1cqw",

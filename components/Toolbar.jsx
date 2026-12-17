@@ -106,6 +106,28 @@ function EditableDetail({ label, value, onCommit }) {
   );
 }
 
+const SELECT_OPTIONS = {
+  textAlign: ["left", "center", "right"],
+  objectFit: ["cover", "contain", "fill", "none", "scale-down"]
+};
+
+function SelectDetail({ label, value, options, onCommit }) {
+  return (
+    <label className="flex max-w-full items-center gap-1 rounded bg-base px-1.5 py-0.5 text-xs">
+      <span className="text-faint">{label}</span>
+      <select
+        className="bg-transparent text-ink outline-none"
+        value={value}
+        onChange={(e) => onCommit(e.target.value)}
+      >
+        {(options.includes(value) ? options : [value, ...options]).map((option) => (
+          <option key={option} value={option} className="bg-panel">{option}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 const BUTTON_CLASS = "rounded border border-edge bg-panel-raised px-2 py-1 text-sm hover:border-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-edge";
 
 function ToolbarButton({ title, disabled, onClick, children }) {
@@ -193,22 +215,16 @@ export default function Toolbar({
             value={issue.pages[pageNumber - 1]?.[selectedTitle] ?? ""}
             onCommit={(value) => updatePage({ [selectedTitle]: value })}
           />
-          <label className="flex items-center gap-1 rounded bg-base px-1.5 py-0.5 text-xs">
-            <span className="text-faint">textAlign</span>
-            <select
-              className="bg-transparent text-ink outline-none"
-              value={
-                issue.pages[pageNumber - 1]?.[`${selectedTitle}Align`] ??
-                schema.meta.pageTitles?.[issue.pages[pageNumber - 1]?.type]?.[selectedTitle]?.textAlign ??
-                "left"
-              }
-              onChange={(e) => updatePage({ [`${selectedTitle}Align`]: e.target.value })}
-            >
-              {["left", "center", "right"].map((align) => (
-                <option key={align} value={align} className="bg-panel">{align}</option>
-              ))}
-            </select>
-          </label>
+          <SelectDetail
+            label="textAlign"
+            value={
+              issue.pages[pageNumber - 1]?.[`${selectedTitle}Align`] ??
+              schema.meta.pageTitles?.[issue.pages[pageNumber - 1]?.type]?.[selectedTitle]?.textAlign ??
+              "left"
+            }
+            options={SELECT_OPTIONS.textAlign}
+            onCommit={(value) => updatePage({ [`${selectedTitle}Align`]: value })}
+          />
         </div>
       )}
 
@@ -220,14 +236,24 @@ export default function Toolbar({
             onCommit={(v) => renameElement(selected, v)}
           />
           <Detail label="type" value={element.type} />
-          {detailKeys.map((key) => (
-            <EditableDetail
-              key={`${selected}:${key}`}
-              label={key}
-              value={element[key] ?? defaults[key]}
-              onCommit={(value) => updateElement(selected, { [key]: value })}
-            />
-          ))}
+          {detailKeys.map((key) =>
+            SELECT_OPTIONS[key] ? (
+              <SelectDetail
+                key={`${selected}:${key}`}
+                label={key}
+                value={element[key] ?? defaults[key] ?? SELECT_OPTIONS[key][0]}
+                options={SELECT_OPTIONS[key]}
+                onCommit={(value) => updateElement(selected, { [key]: value })}
+              />
+            ) : (
+              <EditableDetail
+                key={`${selected}:${key}`}
+                label={key}
+                value={element[key] ?? defaults[key]}
+                onCommit={(value) => updateElement(selected, { [key]: value })}
+              />
+            )
+          )}
         </div>
       )}
 

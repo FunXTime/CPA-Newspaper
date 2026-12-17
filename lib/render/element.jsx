@@ -13,7 +13,7 @@ const GLOBAL_PROPERTIES = [
   "y",
   "rotation"
 ];
-const FONT_CLASS = /(^|\s)(akira|burbank|myriad)(\s|$)/;
+const FONT_CLASS = /(^|\s)(akira|burbank)(\s|$)/;
 
 export function renderElement(element, context = {}) {
   const { id, type, ...elementData } = element;
@@ -32,7 +32,7 @@ export function renderElement(element, context = {}) {
   const className = [
     "newspaper-element",
     "absolute",
-    FONT_CLASS.test(global.className ?? "") ? null : type === "heading" ? "burbank" : "myriad",
+    FONT_CLASS.test(global.className ?? "") ? null : "burbank",
     global.className,
     global.className,
     editor && "cursor-move touch-none [&_*]:pointer-events-none",

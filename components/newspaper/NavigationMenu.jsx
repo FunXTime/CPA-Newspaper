@@ -35,7 +35,7 @@ export default function NavigationMenu({
           type="button"
           tabIndex={editing ? -1 : 0}
           onClick={() => runAction(action, context)}
-          className="font-myriad font-bold block w-full cursor-pointer rounded-none border-0 px-[0.3em] py-[0.08em] text-left hover:bg-black/15"
+          className="font-burbank font-bold block w-full cursor-pointer rounded-none border-0 px-[0.3em] py-[0.08em] text-left hover:bg-black/15"
           // One line above every button, plus one below the last. No overlapping
           // negative margins, so lines never double up or round to different widths.
           style={{

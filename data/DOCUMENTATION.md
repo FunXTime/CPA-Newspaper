@@ -24,6 +24,9 @@ An issue has this shape:
   "issue": 1,                  // The issue number
   "published": 0,              // Publish time, in Unix seconds
   "schema": "v1",              // The schema version (a file in /data/schemas/)
+  "navigationMenu": {          // Landing page links: display text → global action
+    "Featured Story": "page-2" // To add more pages, add more key-value pairs
+  },
   "pages": [
     {
       "type": "landing",       // "landing" or "regular"
@@ -194,7 +197,7 @@ Text colors, heading outline colors and fold colors depend on the issue's palett
 
 ### Navigation Menu
 
-The landing page shows a navigation menu, a stack of text links, defined by the schema's top-level `navigationMenu` key. Each key is the display text and each value is an action from the list of global actions.
+The landing page shows a navigation menu, a stack of text links, defined per issue by the issue's top-level navigationMenu key. Each key is the display text and each value is an action from the list of global actions.
 
 ```json
 "navigationMenu": {
@@ -203,7 +206,7 @@ The landing page shows a navigation menu, a stack of text links, defined by the 
 }
 ```
 
-Its position and design are set in `meta.navigationMenu`:
+Its position and design are set in the schema's `meta.navigationMenu`:
 
 **`x`, `y`:** The position of the menu, in percentages of the page
 **`width`:** The width of the menu; the height grows with the number of entries

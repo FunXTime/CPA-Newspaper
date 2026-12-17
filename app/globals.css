@@ -21,20 +21,12 @@
   font-family: var(--font-burbank);
 }
 
-.font-myriad {
-  font-family: var(--font-myriad), Arial, Helvetica, sans-serif;
-}
-
 .akira {
   font-family: var(--font-akira);
 }
 
 .burbank {
   font-family: var(--font-burbank);
-}
-
-.myriad {
-  font-family: var(--font-myriad), Arial, Helvetica, sans-serif;
 }
 
 :root {

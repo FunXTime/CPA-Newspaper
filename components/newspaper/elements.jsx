@@ -31,24 +31,22 @@ export function Heading({ content, size, color, textAlign, context }) {
         paintOrder: "stroke fill",
         strokeLinejoin: "round"
       }}
-    >
-      {content}
-    </h1>
+      dangerouslySetInnerHTML={{ __html: content }}
+    />
   );
 }
 
 export function Text({ content, size, color, textAlign, context }) {
   return (
     <p
-      className="font-bold whitespace-pre-line"
+      className="font-medium whitespace-pre-line"
       style={{
         fontSize: `${size}cqw`,
         textAlign,
         color: getTextColor(context?.palette, color)
       }}
-    >
-      {content}
-    </p>
+      dangerouslySetInnerHTML={{ __html: content }}
+    />
   );
 }
 

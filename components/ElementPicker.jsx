@@ -43,7 +43,7 @@ export default function Dropdown({ schema, onAdd }) {
               <li key={type}>
                 <button
                   onClick={() => handleAdd(type)}
-                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm text-ink transition-colors hover:bg-panel-raised hover:text-accent"
+                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm text-ink capitalize transition-colors hover:bg-panel-raised hover:text-accent"
                 >
                   <Icon name={`el-${type}`} className="h-3.5 w-3.5 shrink-0 text-faint" />
                   {type}
