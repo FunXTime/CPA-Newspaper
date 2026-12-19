@@ -16,6 +16,7 @@ const INTERACTABLE_STYLE = `
   text-[#3b2a1a]
   truncate
   outline-none
+  select-text
 `;
 
 export function Heading({ content, size, color, textAlign, context }) {
@@ -53,6 +54,7 @@ export function Text({ content, size, color, textAlign, context }) {
 export function Image({ src, objectFit }) {
   return (
     <NextImage
+      className="rounded-md"
       src={src}
       alt=""
       fill
@@ -83,6 +85,7 @@ export function Input({ inputKey, placeholder, size, disabled }) {
       data-key={inputKey}
       placeholder={placeholder}
       disabled={disabled}
+      maxLength={500}
       className={`
         ${INTERACTABLE_STYLE}
         shadow-[inset_0_5px_5px_rgba(0,0,0,0.25)]

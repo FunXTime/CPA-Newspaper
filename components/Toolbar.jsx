@@ -147,6 +147,7 @@ function ToolbarButton({ title, disabled, onClick, children }) {
 export default function Toolbar({
   issue, schema, pageNumber, setPageNumber, selected, setSelected,
   selectedTitle, updatePage, updateElement, addElement, renameElement, removeElement,
+  selectedShortcut, addShortcut, removeShortcut, renameShortcut, setShortcutAction,
   addPage, removePage, rotated, setRotated
 }) {
   const [position, setPosition] = useState(null);
@@ -212,18 +213,22 @@ export default function Toolbar({
           <EditableDetail
             key={`${pageNumber}:${selectedTitle}`}
             label="content"
-            value={issue.pages[pageNumber - 1]?.[selectedTitle] ?? ""}
-            onCommit={(value) => updatePage({ [selectedTitle]: value })}
+            value={issue.pages[pageNumber - 1]?.[selectedTitle]?.content ?? ""}
+            onCommit={(value) => updatePage({
+              [selectedTitle]: { ...issue.pages[pageNumber - 1]?.[selectedTitle], content: value }
+            })}
           />
           <SelectDetail
             label="textAlign"
             value={
-              issue.pages[pageNumber - 1]?.[`${selectedTitle}Align`] ??
-              schema.meta.pageTitles?.[issue.pages[pageNumber - 1]?.type]?.[selectedTitle]?.textAlign ??
+              issue.pages[pageNumber - 1]?.[selectedTitle]?.align ??
+              schema.pageTitles?.[selectedTitle]?.textAlign ??
               "left"
             }
             options={SELECT_OPTIONS.textAlign}
-            onCommit={(value) => updatePage({ [`${selectedTitle}Align`]: value })}
+            onCommit={(value) => updatePage({
+              [selectedTitle]: { ...issue.pages[pageNumber - 1]?.[selectedTitle], align: value }
+            })}
           />
         </div>
       )}
@@ -254,6 +259,39 @@ export default function Toolbar({
               />
             )
           )}
+        </div>
+      )}
+
+      {selectedShortcut !== null && (
+        <div className="flex flex-wrap gap-1 border-t border-edge pt-1">
+          {selectedShortcut !== "" && (
+            <>
+              <Detail label="type" value="shortcut" />
+              <EditableDetail
+                label="label"
+                value={selectedShortcut}
+                onCommit={(value) => renameShortcut(selectedShortcut, value)}
+              />
+              <EditableDetail
+                label="action"
+                value={issue.navigationMenu?.[selectedShortcut] ?? ""}
+                onCommit={(value) => setShortcutAction(selectedShortcut, value)}
+              />
+            </>
+          )}
+          <ToolbarButton
+            title="Add a shortcut after the selected one"
+            onClick={addShortcut}
+          >
+            Add shortcut
+          </ToolbarButton>
+          <ToolbarButton
+            title="Remove the selected shortcut"
+            disabled={selectedShortcut === ""}
+            onClick={removeShortcut}
+          >
+            Remove shortcut
+          </ToolbarButton>
         </div>
       )}
 
@@ -308,7 +346,7 @@ export default function Toolbar({
             checked={rotated}
             onChange={(e) => setRotated(e.target.checked)}
           />
-          Rotated
+          Preview base angle
         </label>
       </div>
     </div>

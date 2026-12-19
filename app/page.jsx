@@ -2,10 +2,10 @@ import { preload } from "react-dom";
 import { getIssue, getSchema, getLatest, validatePage } from "@/lib/data";
 import { PAGE_TYPES, pageImageUrl } from "@/lib";
 import Newspaper from "@/components/newspaper/Newspaper";
-import EmbedCompatibility from "@/components/EmbedCompatibility";
 
 export default async function Home({ searchParams }) {
   const params = await searchParams;
+  const telemetry = process.env.TELEMETRY?.trim().toLowerCase() !== "false";
   const { lastIssue, palette } = await getLatest();
 
   for (const type of PAGE_TYPES) {
@@ -26,9 +26,12 @@ export default async function Home({ searchParams }) {
   issue.pages.forEach((page) => validatePage(page, schema));
 
   return (
-    <>
-      <Newspaper issue={issue} schema={schema} lastIssue={lastIssue} palette={palette} />
-      <EmbedCompatibility />
-    </>
+    <Newspaper
+      issue={issue}
+      schema={schema}
+      lastIssue={lastIssue}
+      palette={palette}
+      telemetry={telemetry}
+    />
   );
 }

@@ -30,8 +30,8 @@ An issue has this shape:
   "pages": [
     {
       "type": "landing",       // "landing" or "regular"
-      "title1": "",            // Page title (regular pages only), see "Page Titles"
-      "title2": "",
+      "left_title": { "content": "", "align": "center" },   // Page titles (regular pages only), see "Page Titles"
+      "right_title": { "content": "", "align": "center" },
       "elements": {
         "Headline": { "type": "heading", "content": "Hello" }
       }
@@ -44,9 +44,13 @@ Each key inside `elements` is a unique name for that element within its page.
 
 ## Page Titles
 
-Regular pages have two page titles, `title1` and `title2`, written next to `type`. They are part of the page itself (like folds and flip areas), not elements, so they are not listed under `elements`. Their position, size and color are set by the schema's `meta.pageTitles`, and they are drawn like headings. An empty title is not shown. In the editor, click a title to select it; only its text can be edited, not its position.
+Regular pages have two page titles, `left_title` and `right_title`, written next to `type`. They are part of the page itself (like folds and flip areas), not elements, so they are not listed under `elements`. Their position, size and color are set by the schema's `pageTitles`, and they are drawn like headings. An empty title is not shown. In the editor, click a title to select it; only its text and alignment can be edited, not its position.
 
-`title1Align` / `title2Align` set each title's alignment (`left`, `center`, `right`). Text wrapped in { } is shown in a darker color without the braces.
+Each title is an object: `content` is the text and `align` is the alignment (`left`, `center`, `right`). Text wrapped in { } is shown in a darker color without the braces.
+
+```json
+"left_title": { "content": "Featured Story", "align": "center" }
+```
 
 ## Elements
 
@@ -79,7 +83,7 @@ Creates a textbox with written content. A line break in content is stored as `\n
 ```
 
 ### Image
-Creates an image. The image host must be allowed in `next.config.mjs`.
+Creates an image. Images are loaded as-is from their URL (Next.js image optimization is off), so any host works.
 
 ```json
 {
@@ -150,42 +154,35 @@ These actions may be used in the `action` property where applicable.
 
 ## Schemas
 
-Schemas live in `/data/schemas/` and are referenced by an issue's `schema` property. A schema is an object with two keys: `meta` and `elements`.
+Schemas live in `/data/schemas/` and are referenced by an issue's `schema` property. A schema is a flat object; its keys, in order, are:
 
 ```json
 {
-  "meta": {
-    "version": "v1",
-    "baseRotation": 1,
-    "pages": {
-      "landing": { "width": 1178, "height": 830 },
-      "regular": { "width": 1465, "height": 852 }
-    },
-    "flipForwardArea": { "x": 77.5, "y": 90, "width": 22.5, "height": 10 },
-    "landingFlipForwardArea": { "x": 77.5, "y": 90, "width": 22.5, "height": 10 },
-    "flipReverseArea": { "x": 0, "y": 90, "width": 22.5, "height": 10 },
-    "fold": { "idle": { "…": "…" }, "hover": { "…": "…" }, "inset": { "…": "…" }, "landingForward": { "…": "…" } },
-    "pageTitles": { "regular": { "title1": { "…": "…" }, "title2": { "…": "…" } } }
+  "version": "v1",
+  "baseRotation": -1,
+  "pageTypes": { "landing": { "width": 1178, "height": 830 }, "regular": { "…": "…" } },
+  "pageTitles": { "left_title": { "…": "…" }, "right_title": { "…": "…" } },
+  "navigationMenu": { "…": "…" },
+  "fold": {
+    "forwardLanding": { "hitbox": { "…": "…" }, "indicator": { "idle": { "…": "…" }, "hover": { "…": "…" } } },
+    "forward": { "…": "…" },
+    "backward": { "…": "…" }
   },
-  "navigationMenu": { … },
+  "pageSeparator": { "x": 47.415, "y": 0, "width": 5.17, "height": 100, "gray": "…", "darkGray": "…", "veryDarkGray": "…" },
   "elements": {
     "heading": { "content": "Heading", "size": 4, "…": "…" }
   }
 }
 ```
 
-### Meta
-
 **`version`:** The schema's version name
-**`baseRotation`**: Rotates the entire newspaper (base image and everything on it) around its centre, in degrees. Elements keep their placement and size; their own `rotation` is added on top. The gaps this exposes at the edges are filled automatically by stretching the image's outermost pixels
-**`canvas`:** The pixel dimensions of the page images; their ratio is the aspect ratio of the newspaper
-**`flipForwardArea`:** The area (in percentages of the page) that takes the reader to the next page when clicked; on the last page, it returns to the first page
-**`landingFlipForwardArea`:** Like `flipForwardArea`, but used only on the landing page, which has its own fold shape
-**`flipReverseArea`:** The area (in percentages of the page) that takes the reader to the previous page when clicked; it is not available on the first page
-**`fold`:** Sizes (`width`/`height` in `cqw`, `strokeWidth`) of the page-flip fold when idle and on hover, and its `inset` from the bottom corner. `fold.landingForward` has the same shape and configures the landing page's forward fold. Fold colors come from the palette (see below)
-**`pageTitles`:** For each page type that has page titles, the `size`, `color`, `x`, `y` and `rotation` of `title1` and `title2`
+**`baseRotation`**: Rotates the entire newspaper (base image and everything on it) around its centre, in degrees. Elements keep their placement and size; their own `rotation` is added on top. Nothing is drawn beyond the page image's own edges
+**`pageTypes`:** The pixel dimensions (`width`, `height`) of the `landing` and `regular` page images; their ratio is the aspect ratio of the newspaper
+**`pageTitles`:** The `size`, `x`, `y`, `width`, `height`, `rotation` and `textAlign` of `left_title` and `right_title`. Only regular pages have titles
+**`fold`:** The page-flip folds: `forwardLanding` (next page, on the landing page), `forward` (next page) and `backward` (previous page; not available on the first page). Each has a `hitbox` (`x`, `y`, `width`, `height`, in percentages of the page) that takes the reader to the other page when clicked (on the last page, forward returns to the first page), and an `indicator` with `idle` and `hover` sizes (`width`/`height` in `cqw`, `strokeWidth`). Indicators sit in the bottom corner. Fold colors come from the palette (see below)
+**`pageSeparator`:** The shadow over the middle of regular pages, where the two pages meet. `x`, `y`, `width` and `height` are percentages of the page (the drawing's aspect ratio is 72:810), and `gray`, `darkGray` and `veryDarkGray` are the CSS colors of its outer band, inner band and center crease line
 
-Flip areas sit underneath all elements, so an element placed over a flip area takes priority. Flip areas are disabled in the editor.
+Layers, from top to bottom: popups (z-index 1000), folds (999), the page separator (998), then elements. Folds and the page separator are disabled in the editor.
 
 ### Palette Colors
 
@@ -206,7 +203,7 @@ The landing page shows a navigation menu, a stack of text links, defined per iss
 }
 ```
 
-Its position and design are set in the schema's `meta.navigationMenu`:
+Its position and design are set in the schema's `navigationMenu`:
 
 **`x`, `y`:** The position of the menu, in percentages of the page
 **`width`:** The width of the menu; the height grows with the number of entries
@@ -214,7 +211,7 @@ Its position and design are set in the schema's `meta.navigationMenu`:
 **`color`:** The text and border color
 **`rotation`:** Rotation in degrees, relative to the base angle
 
-In the editor, the navigation menu and the page folds are shown with a highlight, but they cannot be selected or moved. Edit them in the schema.
+In the editor, click a shortcut to select it, then edit its `label` and `action` in the toolbar. The "Add shortcut" and "Remove shortcut" buttons sit at the end of that same settings area: "Add shortcut" inserts a new shortcut after the selected one, and "Remove shortcut" deletes it. On an empty menu, click "No shortcuts" to show just those two buttons. The menu's position and design cannot be moved there; edit them in the schema. The page folds are shown with a highlight but cannot be selected or moved either.
 
 ### Elements
 
@@ -240,5 +237,6 @@ These options can be added to the newspaper's address as query parameters.
 **`?issue=[n]`:** Opens issue `n` instead of the latest issue
 **`?page=[n]`:** Opens page `n` of the issue
 **`?angle=[n]`:** Rotates the whole newspaper by `n` degrees, overriding the schema's `baseRotation`
+**`?embed`:** Marks the newspaper as embedded in an iframe on another site. It uses a base angle of -1, like `?angle=-1`, unless `?angle` is also given. The setting is at the top of `/lib/embed.js`
 **`?highlight`:** Outlines every element, which helps with finding them
 **`?editor`:** Opens the editor: drag elements to move them, edit their properties from the toolbar, and use "Copy JSON" to copy the finished issue data

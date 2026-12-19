@@ -3,7 +3,10 @@
 import Fold from "./Fold";
 import { getFoldColors, getHighlightClass } from "@/lib";
 
-function FlipArea({ area, fold, colors, variant, side, label, onClick, editing, highlight }) {
+function FlipArea({
+  config: { hitbox: area, indicator: fold },
+  colors, variant, side, label, onClick, editing, highlight
+}) {
   const className = [
     "group absolute block",
     editing ? "pointer-events-none" : "pointer-events-auto cursor-pointer",
@@ -30,18 +33,17 @@ function FlipArea({ area, fold, colors, variant, side, label, onClick, editing, 
 }
 
 export default function FlipAreas({
-  meta, palette, type, hasPrevious, onForward, onReverse, editing, highlight
+  schema, palette, type, hasPrevious, onForward, onReverse, editing, highlight
 }) {
   const colors = getFoldColors(palette);
   const landing = type === "landing";
   const shared = { colors, editing, highlight };
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-[100]">
+    <div className="pointer-events-none absolute inset-0 z-[999]">
       <FlipArea
         {...shared}
-        area={landing ? meta.landingFlipForwardArea : meta.flipForwardArea}
-        fold={landing ? meta.fold.landingForward : meta.fold}
+        config={landing ? schema.fold.forwardLanding : schema.fold.forward}
         variant={landing ? "landing" : "default"}
         side="forward"
         label="Next page"
@@ -50,8 +52,7 @@ export default function FlipAreas({
       {hasPrevious && (
         <FlipArea
           {...shared}
-          area={meta.flipReverseArea}
-          fold={meta.fold}
+          config={schema.fold.backward}
           variant="default"
           side="reverse"
           label="Previous page"

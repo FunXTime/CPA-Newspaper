@@ -1,0 +1,1532 @@
+{
+  "issue": 1,
+  "published": 1797710400,
+  "schema": "v1",
+  "navigationMenu": {
+    "Featured Story": "page-2",
+    "Bonus Feature": "page-3",
+    "Editorial": "page-4",
+    "Ask the Admins": "page-5",
+    "What's Up Armies": "page-6",
+    "Opinion": "page-7",
+    "Events & News": "page-8",
+    "Creative Corner": "page-9"
+  },
+  "pages": [
+    {
+      "type": "landing",
+      "elements": {
+        "Issue ID": {
+          "type": "text",
+          "content": "<b>Issue #1</b>",
+          "size": 2,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 88.25,
+          "y": 12.5,
+          "width": 8,
+          "rotation": 0
+        },
+        "Subtitle": {
+          "type": "text",
+          "content": "Monthly digest for the army community — Delivered monthly on the third Saturday",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 2,
+          "y": 20,
+          "width": 69.25,
+          "rotation": 0
+        },
+        "Story 1": {
+          "type": "text",
+          "content": "<b>KINGFUNKS4: HOW ONE TOURNAMENT CHANGED IT ALL</b>",
+          "size": 2.5,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "burbank flex items-center",
+          "x": 2.25,
+          "y": 26,
+          "width": 24,
+          "rotation": 0,
+          "height": 22
+        },
+        "Story 1 Visual": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/First-Place-Trophy.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 25,
+          "y": 26,
+          "width": 8.33,
+          "height": 22,
+          "rotation": 0
+        },
+        "Story 1 Clickbox": {
+          "type": "clickbox",
+          "action": "page-3",
+          "className": "",
+          "x": 2.5,
+          "y": 26,
+          "width": 31.5,
+          "height": 22,
+          "rotation": 0
+        },
+        "Story 2": {
+          "type": "text",
+          "content": "<b>AJB HEAD JUDGE SPEAKS ON MAP'S CURRENT STATE</b>",
+          "size": 2.5,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "burbank flex items-center",
+          "x": 35.5,
+          "y": 26,
+          "width": 24,
+          "rotation": 0,
+          "height": 22
+        },
+        "Story 2 Visual": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Territorial-Map.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 58.5,
+          "y": 26,
+          "width": 8.33,
+          "height": 22,
+          "rotation": 0
+        },
+        "Story 2 Clickbox": {
+          "type": "clickbox",
+          "action": "page-4",
+          "className": "",
+          "x": 35.5,
+          "y": 26,
+          "width": 31.25,
+          "height": 22,
+          "rotation": 0
+        },
+        "Ask the Admins Avatar": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Ask-the-Admins.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 69.25,
+          "y": 26.75,
+          "width": 9.08,
+          "height": 11.44,
+          "rotation": 0
+        },
+        "ASK THE": {
+          "type": "text",
+          "content": "<b>ASK THE</b>",
+          "size": 2.5,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "burbank",
+          "x": 79.5,
+          "y": 27.5,
+          "width": 15.75,
+          "rotation": 0
+        },
+        "ADMINS": {
+          "type": "text",
+          "content": "<b>ADMINS</b>",
+          "size": 3,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 79.5,
+          "y": 31,
+          "width": 15.75,
+          "rotation": 0
+        },
+        "Ask the Admins Text 1": {
+          "type": "text",
+          "content": "<b>ADMINS ANSWER ABOUT</b>",
+          "size": 2,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 69.5,
+          "y": 40,
+          "width": 26.25,
+          "rotation": 0
+        },
+        "Ask the Admins Text 2": {
+          "type": "text",
+          "content": "<b>MAP AND MAINTENANCE</b>",
+          "size": 2,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 69.5,
+          "y": 43.5,
+          "width": 26.25,
+          "rotation": 0
+        },
+        "Ask the Admins Clickbox": {
+          "type": "clickbox",
+          "action": "page-5",
+          "className": "",
+          "x": 69,
+          "y": 26,
+          "width": 27,
+          "height": 22,
+          "rotation": 0
+        },
+        "Featured Story Image": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Major-Armies-at-War-2.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 22.5,
+          "y": 52.5,
+          "width": 72,
+          "height": 36,
+          "rotation": 0
+        },
+        "Headline": {
+          "type": "heading",
+          "content": "Five Major Armies at War",
+          "size": 4,
+          "color": "light",
+          "textAlign": "left",
+          "className": "",
+          "x": 22.5,
+          "y": 52.5,
+          "rotation": 0
+        },
+        "Featured Story Clickbox": {
+          "type": "clickbox",
+          "action": "page-2",
+          "className": "",
+          "x": 22.5,
+          "y": 52.5,
+          "width": 72,
+          "height": 36,
+          "rotation": 0
+        },
+        "text1": {
+          "type": "text",
+          "content": "December 19, 2026",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "right",
+          "className": "",
+          "x": 71.5,
+          "y": 20,
+          "width": 25,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "FEATURED STORY: {MAJOR ARMIES AT WAR}",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "FEATURED STORY",
+        "align": "center"
+      },
+      "elements": {
+        "text1": {
+          "type": "text",
+          "content": "We are in a period when wars between major armies are rare. However, five armies changed that in November.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text2": {
+          "type": "text",
+          "content": "The <b>Templars</b> — the well-known war proponents — launched war against the <b>Help Force</b> on November 11. TCP ceased Zipline and kicked off another crusade against the <b>Rebel Penguin Federation</b>. The Rebels took 5 wins home, leaving none for the Templars.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 36.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text3": {
+          "type": "text",
+          "content": "Meanwhile, the <b>Dark Warriors</b> had declared war and finished invading the <b>Romans</b> in 2 battles. On November 17, the <b>Army of Club Penguin</b> declared the War of Vouillé against DW. The next day, the Templars declared war on both ACP and DW. The War of Vouillé ended 12 days later with 15 wins in ACP's favor.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 36.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text4": {
+          "type": "text",
+          "content": "That's a lot of warfare.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text5": {
+          "type": "text",
+          "content": "But the major armies weren't done just yet! The series of wars came full circle with DW's war declaration against TCP on November 23, taking place on a different map. As the month's end began approaching, the",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 18.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text6": {
+          "type": "text",
+          "content": "community-desired big wars died down.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text7": {
+          "type": "text",
+          "content": "And that was a wrap for those inter-major army wars the community was starving for! These were a first for the recently introduced <b>Army Judging Board</b>, bringing their jury agility to test.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 23,
+          "width": 21,
+          "rotation": 0
+        },
+        "image1": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Major-Armies-at-War-1.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 25,
+          "y": 12,
+          "width": 21,
+          "height": 22.5,
+          "rotation": 0
+        },
+        "image2": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Major-Armies-at-War-2.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 51,
+          "y": 61,
+          "width": 43,
+          "height": 32,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "BONUS FEATURE: {THAT 2014 TOURNAMENT}",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "BONUS FEATURE",
+        "align": "center"
+      },
+      "elements": {
+        "text1": {
+          "type": "text",
+          "content": "When I stepped up to lead the <b>Ice Warriors</b> into the <b>2014 Legends Cup</b>, I was carrying heavy baggage. My previous stint leading the <b>Army of Club Penguin</b> hadn't gone the way I wanted. IW was navigating internal instability. It was a turbulent period under <b>Tes7</b>. I joined the leadership to hold the reins, but <b>Andrew24</b> pushed for leadership control and tried killing momentum before the tournament even peaked.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text2": {
+          "type": "text",
+          "content": "Winning <b>Legends Cup V</b> under that kind of pressure wasn't luck. While battling internal turmoil backstage, I had to keep our troops focused in battles. We faced heavyweights like the <b>Doritos</b>, the <b>Night Warriors</b>, and lastly the <b>Nachos</b> in the Finals. We outlasted everyone.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text3": {
+          "type": "text",
+          "content": "Each battle required relentless preparation and proving that my vision for the army could deliver results when it mattered most.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 40,
+          "width": 21,
+          "rotation": 0
+        },
+        "text4": {
+          "type": "text",
+          "content": "With the trophy, the narrative around my name shifted overnight. In our community, winning a major tournament can",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 69,
+          "width": 21,
+          "rotation": 0
+        },
+        "text5": {
+          "type": "text",
+          "content": "dramatically change your fortunes. That tourney silenced the doubts from my ACP days, cemented my authority during tough times, and completely redefined my career. I found the credibility and confidence I needed to rejoin as CEO at <b>CPA Central</b> again and to later lead the <b>Water Vikings</b>. Looking back, 2014 wasn't just a trophy; it was the foundation for everything I achieved afterward.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 11.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text6": {
+          "type": "text",
+          "content": "<i>— Kingfunks4\nArmy Legend</i>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "right",
+          "className": "",
+          "x": 73,
+          "y": 85.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "image1": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/That-2014-Tournament-1.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 25,
+          "y": 68,
+          "width": 21,
+          "height": 25,
+          "rotation": 0
+        },
+        "image2": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/That-2014-Tournament-2.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 21,
+          "height": 26,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "EDITORIAL FEATURE: {STATE OF THE MAP}",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "EDITORIAL FEATURE",
+        "align": "center"
+      },
+      "elements": {
+        "text1": {
+          "type": "text",
+          "content": "The map has been something neglected for quite some time now, I would say. The last time I remember the map truly having any activity from the majors would be 2024, but even then it was starting to fade then.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text2": {
+          "type": "text",
+          "content": "CPA's recent attempts to fix the map are noble for sure, but not everything has landed in the end. We made progress getting rid of 1v1 wars, just for it to come back. Force treaties remain in place rather than using sheer",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 54.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text3": {
+          "type": "text",
+          "content": "force to submit an army. The new map economy and unit system was definitely cool but I think it's not really made any positive difference since. The map rules definitely need to simplify again.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text4": {
+          "type": "text",
+          "content": "Culture has changed and war is very political and occurs very sparingly due to both geopolitical alliances but also the isolation and emphasis on community by major armies. I'm guilty of it too, I did similar with <b>Water Vikings</b>; build a",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 50,
+          "width": 21,
+          "rotation": 0
+        },
+        "text5": {
+          "type": "text",
+          "content": "community and focus resources into the major tournaments.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 50,
+          "width": 21,
+          "rotation": 0
+        },
+        "text6": {
+          "type": "text",
+          "content": "Despite that, there have been fun wars this year for sure: WV-TCP, ACP-DW, and SL-FV, but I think this year war wise has been mostly lackluster",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 65.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text7": {
+          "type": "text",
+          "content": "outside of the last few months. But, with how political tensions have been rising lately, we may see a change.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 50,
+          "width": 21,
+          "rotation": 0
+        },
+        "text8": {
+          "type": "text",
+          "content": "<i>— SavageCobra\nAJB Head Judge</i>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "right",
+          "className": "",
+          "x": 73,
+          "y": 74.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "image1": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/State-of-the-Map.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 43,
+          "height": 36,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "ASK THE ADMINS: {MAP AND MAINTENANCE}",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "ASK THE ADMINS",
+        "align": "center"
+      },
+      "elements": {
+        "Directly From The Admins": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Directly-From-The-Admins.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 3,
+          "y": 11.5,
+          "width": 43,
+          "height": 15,
+          "rotation": 0
+        },
+        "Question 1": {
+          "type": "text",
+          "content": "<b>Q: How stressful is it for you to validate battles, war terms, treaties, and everything else?</b>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 27.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text1": {
+          "type": "text",
+          "content": "<b>Jojo Teri:</b> Some cases can be very basic to handle, such as when a map rule is clearly broken. War terms are the easiest to deal with. Validating treaty terms require some deliberation, especially when the army uses ambiguous wording.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 47,
+          "width": 21,
+          "rotation": 0
+        },
+        "text2": {
+          "type": "text",
+          "content": "Battles are the trickiest, especially when it needs to deal with another organization or CPAB downtime. In addition, when armies try an unprecendented method, we stress upon whether it is a strategic move or an attempt to bypass existing rules (\"loophole\"). With time, validation gets easier. For new admins, it might feel stressful, but they get used to it.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 27.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "Question 2": {
+          "type": "text",
+          "content": "<b>Q. Under what conditions does the army map generally reset?</b>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text3": {
+          "type": "text",
+          "content": "<b>Jojo Teri:</b> Several map resets have happened over the years. They were either because the map died after an army had excessive land, or there were only peacekeeping allies taking over the globe with none daring to attack. There have been map resets due to changes on the map's working as well, for example, when the Mapping the Map",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 27,
+          "width": 21,
+          "rotation": 0
+        },
+        "text4": {
+          "type": "text",
+          "content": "Summit concluded in 2025. As a result, the map was redone in February. Currently, the map is in one of its longest periods without reset or additional land opening. So far, the current iteration of the map has been running for 10 months, with only 10 days of pause accounting for recent map balances and the death of Club Penguin Army Judges.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "Ask the Admins Input": {
+          "type": "input",
+          "key": "ask_the_admins",
+          "placeholder": "Ask the admins a question…",
+          "size": 1.25,
+          "className": "",
+          "x": 73,
+          "y": 82.5,
+          "width": 21,
+          "height": 5.5,
+          "rotation": 0
+        },
+        "Ask the Admins Send": {
+          "type": "button",
+          "label": "SEND",
+          "action": "saveInput-ask_the_admins",
+          "className": "",
+          "x": 73,
+          "y": 89,
+          "width": 21,
+          "height": 5.5,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "WHAT'S UP ARMIES?",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "WHAT'S UP ARMIES?",
+        "align": "center"
+      },
+      "elements": {
+        "Campaign 1 Picture": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/The-Alien-Festival.png",
+          "objectFit": "fill",
+          "className": "",
+          "x": 3,
+          "y": 12,
+          "width": 43,
+          "height": 32,
+          "rotation": 0
+        },
+        "Campaign 1 Heading": {
+          "type": "heading",
+          "content": "THE ALIEN FESTIVAL",
+          "size": 4,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 5.5,
+          "y": 38,
+          "rotation": 0
+        },
+        "Campaign 2 Picture": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/DWs-Avatar-The-Last-Airbender-Week.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 43,
+          "height": 32,
+          "rotation": 0
+        },
+        "Campaign 2 Heading": {
+          "type": "heading",
+          "content": "ATLA WEEK",
+          "size": 4,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 62.5,
+          "y": 39,
+          "rotation": 0
+        },
+        "text1": {
+          "type": "text",
+          "content": "The <b>Aliens of Club Penguin</b> organized a festival to transition into a \"new era,\" following the introduction of <b>Em</b> and <b>Kalazeq</b> as leaders. The funfair included included sled racing, fashion show, <i>Sheriff Says</i>, among others. In the army's Discord server, watch",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "text-italic",
+          "x": 3,
+          "y": 45.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text2": {
+          "type": "text",
+          "content": "parties and other community-focused activities were curated.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 45.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text3": {
+          "type": "text",
+          "content": "<i>\"The festival was amazing! It was a week of celebration of a new phase of aliens, and our troops loved it.\"<i>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 60.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text8": {
+          "type": "text",
+          "content": "<i>— Midnight\nDW Leader</i>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "right",
+          "className": "",
+          "x": 73,
+          "y": 86,
+          "width": 21,
+          "rotation": 0
+        },
+        "text4": {
+          "type": "text",
+          "content": "<i>— Kalazeq\nAliens Leader</i>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "right",
+          "className": "",
+          "x": 25,
+          "y": 84,
+          "width": 21,
+          "rotation": 0
+        },
+        "text5": {
+          "type": "text",
+          "content": "From December 13–20, the <b>Dark Warriors</b> ran a lore-driven \"Four Nations\" competition featuring Water, Earth, Fire, and Air teams from <i>Avatar: The Last Airbender</i>. A member can join one faction and earn team points from attending events and",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 48,
+          "width": 21,
+          "rotation": 0
+        },
+        "text6": {
+          "type": "text",
+          "content": "participating in activities. Currently, the Fire tribe is leading the leaderboard.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 48,
+          "width": 21,
+          "rotation": 0
+        },
+        "text7": {
+          "type": "text",
+          "content": "<i>\"The themed week is fun as there are competitions and events. I feel we should do these more often.\"<i>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 62.5,
+          "width": 21,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "OPINION: {CPAB VS CPJ}",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "OPINION",
+        "align": "center"
+      },
+      "elements": {
+        "Question": {
+          "type": "text",
+          "content": "<b>Q: How do you weigh the importance of CP Journey compared to CPA Battleground?</b>",
+          "size": 2,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "burbank",
+          "x": 3,
+          "y": 12,
+          "width": 43,
+          "rotation": 0
+        },
+        "text1": {
+          "type": "text",
+          "content": "<b>Superhero123, CPAB Developer:</b>",
+          "size": 1.25,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 23.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text2": {
+          "type": "text",
+          "content": "In my opinion CPAB and generic CPPSes like CPJ complement each other. CPAB offers an ideal unified battlefield regulated by our community, where battles can take place without disturbing people uninterested in CPA. Meanwhile, servers like CPJ provide a recruiting ground and a place to host some fun events that rely on features not",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 27.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text3": {
+          "type": "text",
+          "content": "available on CPAB. Idea has always been that each army should be using both to maximize its potential.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 23.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text4": {
+          "type": "text",
+          "content": "<b>Ams, CPA Head Moderator:</b>",
+          "size": 1.25,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 68.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text5": {
+          "type": "text",
+          "content": "CPA Battleground is in the basis standard for armies. Without using it, armies in their current state would not be",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 72.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text6": {
+          "type": "text",
+          "content": "working anymore. I believe CP Journey can help for recruiting, hosting some fun events that cannot be hold on CPAB, but it should, in my opinion, stay an outside of Top Ten basis. CPAB is a lot more important to measure an army's work, size or efficiency.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "text7": {
+          "type": "text",
+          "content": "<b>Rosaferri, AJB Senior Judge:</b>",
+          "size": 1.25,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 63.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text8": {
+          "type": "text",
+          "content": "A lot can be said about the delicate balance of CPJ and CPAB, but they are the inherent result of the disunified state of the community post-OG.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 67.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text9": {
+          "type": "text",
+          "content": "They're two sides of the same coin, basically necessary for the continuation of the community. CPJ would simply not let us operate like we would want to; CPAB simply is not a way to recruit or attract a new playerbase. As a pair, the two CPPSes constitute equal necessity.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 12,
+          "width": 21,
+          "rotation": 0
+        },
+        "image1": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/CPA-Battleground.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 25,
+          "y": 47,
+          "width": 21,
+          "height": 20,
+          "rotation": 0
+        },
+        "image2": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/CP-Journey.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 73,
+          "y": 71.5,
+          "width": 21,
+          "height": 24,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "COMMUNITY EVENTS",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "RECENT NEWS",
+        "align": "center"
+      },
+      "elements": {
+        "Event 1 Picture": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Wintery-Ball.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 3,
+          "y": 22.5,
+          "width": 21,
+          "height": 21,
+          "rotation": 0
+        },
+        "Event 1 Title": {
+          "type": "heading",
+          "content": "WINTERY BALL",
+          "size": 4,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 12,
+          "rotation": 0
+        },
+        "Event 2 Picture": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Legend-Inductions.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 25,
+          "y": 65.5,
+          "width": 21,
+          "height": 21,
+          "rotation": 0
+        },
+        "Event 2 Title": {
+          "type": "heading",
+          "content": "LEGEND INDUCTIONS",
+          "size": 4,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 7,
+          "y": 54,
+          "rotation": 0
+        },
+        "text1": {
+          "type": "text",
+          "content": "Twice in a year, a seasonal Gala takes place to fellicitate awards to individuals of the community. Nominations",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 25,
+          "y": 21.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text2": {
+          "type": "text",
+          "content": "have begun, and the Community Committee will host the Gala on <b>December 27</b> after the results are in.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 44,
+          "width": 43,
+          "rotation": 0
+        },
+        "text3": {
+          "type": "text",
+          "content": "Annually, the Legends Committee conducts its induction process. This year, an additional Summer Inductions also",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 64.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "text4": {
+          "type": "text",
+          "content": "took place to the community's surprise. The nominees to be revealed in late December.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 3,
+          "y": 87,
+          "width": 43,
+          "rotation": 0
+        },
+        "News 1 Image": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/07/News-Report-CC-500x328.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 20,
+          "height": 20,
+          "rotation": 0
+        },
+        "News 1 Text": {
+          "type": "text",
+          "content": "<b>FIRE VIKINGS ON HIATUS</b>\nOn December 12, FV leader <b>Mato</b> announced a hiatus, plus 2027 plans.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 13,
+          "width": 21,
+          "rotation": 0
+        },
+        "News 1 Clickbox": {
+          "type": "clickbox",
+          "action": "https://cparmies.org/2026/12/17/smothered-flame-fire-vikings-announce-hiatus/",
+          "className": "",
+          "x": 51,
+          "y": 12,
+          "width": 43,
+          "height": 20,
+          "rotation": 0
+        },
+        "News 2 Image": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/07/News-Report-CC-500x328.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 74,
+          "y": 33.5,
+          "width": 20,
+          "height": 20,
+          "rotation": 0
+        },
+        "News 2 Text": {
+          "type": "text",
+          "content": "<b>KLOMBE IN FIRE VIKINGS</b>\nOn December 5, FV legend <b>klombe</b> returned to lead for a fourth time.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 34.5,
+          "width": 21,
+          "rotation": 0
+        },
+        "News 2 Clickbox": {
+          "type": "clickbox",
+          "action": "https://cparmies.org/2026/12/08/fourth-chorus-klombe-returns-to-fire-vikings-leadership/",
+          "className": "",
+          "x": 51,
+          "y": 33.5,
+          "width": 43,
+          "height": 20,
+          "rotation": 0
+        },
+        "News 3 Image": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/11/Screenshot_5-500x306.png",
+          "objectFit": "none",
+          "className": "",
+          "x": 51,
+          "y": 55,
+          "width": 20,
+          "height": 20,
+          "rotation": 0
+        },
+        "News 3 Text": {
+          "type": "text",
+          "content": "<b>TBV SHUTS DOWN AGAIN</b>\nThe army lasted a month before closing on November 31.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 73,
+          "y": 56,
+          "width": 21,
+          "rotation": 0
+        },
+        "News 3 Clickbox": {
+          "type": "clickbox",
+          "action": "https://cparmies.org/2026/12/06/the-bastille-vanguards-second-run-comes-to-an-end/",
+          "className": "",
+          "x": 51,
+          "y": 55,
+          "width": 43,
+          "height": 20,
+          "rotation": 0
+        },
+        "News 4 Image": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/ice-ninjas-max-500x266.png",
+          "objectFit": "none",
+          "className": "",
+          "x": 74,
+          "y": 76,
+          "width": 20,
+          "height": 20,
+          "rotation": 0
+        },
+        "News 4 Text": {
+          "type": "text",
+          "content": "<b>ICE NINJAS OPEN</b>\n<b>Shania32</b> opens a colony under the SnowWalkers on November 28.",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "left",
+          "className": "",
+          "x": 51,
+          "y": 77,
+          "width": 21,
+          "rotation": 0
+        },
+        "News 4 Clickbox": {
+          "type": "clickbox",
+          "action": "https://cparmies.org/2026/12/06/new-colony-the-ice-ninjas-of-club-penguin-open/",
+          "className": "",
+          "x": 51,
+          "y": 76,
+          "width": 43,
+          "height": 20,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "CREATIVE CORNER",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "CREATIVE CORNER",
+        "align": "center"
+      },
+      "elements": {
+        "Candidate 1 Name": {
+          "type": "text",
+          "content": "<b>andrew</b>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 13.5,
+          "y": 81,
+          "width": 21,
+          "rotation": 0
+        },
+        "Candidate 1 Title": {
+          "type": "text",
+          "content": "Community Member",
+          "size": 1.25,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 13.5,
+          "y": 86,
+          "width": 21,
+          "rotation": 0
+        },
+        "Candidate 1 Like": {
+          "type": "button",
+          "label": "❤︎ {andrew likes}",
+          "action": "addLike-andrew",
+          "className": "",
+          "x": 19,
+          "y": 89.5,
+          "width": 10,
+          "height": 5.5,
+          "rotation": 0
+        },
+        "Candidate 2 Name": {
+          "type": "text",
+          "content": "<b>pigeon</b>",
+          "size": 1.75,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 63.5,
+          "y": 81,
+          "width": 21,
+          "rotation": 0
+        },
+        "Candidate 2 Title": {
+          "type": "text",
+          "content": "Templars General",
+          "size": 1.25,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 63.5,
+          "y": 86,
+          "width": 21,
+          "rotation": 0
+        },
+        "Candidate 2 Like": {
+          "type": "button",
+          "label": "❤︎ {pigeon likes}",
+          "action": "addLike-pigeon",
+          "className": "",
+          "x": 69,
+          "y": 89.5,
+          "width": 10,
+          "height": 5.5,
+          "rotation": 0
+        },
+        "image1": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/TCP-Armycat-by-andrew.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 3,
+          "y": 12,
+          "width": 24,
+          "height": 24,
+          "rotation": 0
+        },
+        "image2": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/TCP-Armycat-with-Helmet-by-andrew.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 22,
+          "y": 12,
+          "width": 24,
+          "height": 24,
+          "rotation": 0
+        },
+        "image3": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/ACP-Armycat-by-andrew.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 3,
+          "y": 33,
+          "width": 24,
+          "height": 24,
+          "rotation": 0
+        },
+        "image4": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/FV-Armycat-by-andrew.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 22,
+          "y": 33,
+          "width": 24,
+          "height": 24,
+          "rotation": 0
+        },
+        "image5": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/TBV-Armycat-by-andrew.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 3,
+          "y": 55,
+          "width": 24,
+          "height": 24,
+          "rotation": 0
+        },
+        "image6": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/EGCP-Armycat-by-andrew.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 22,
+          "y": 55,
+          "width": 24,
+          "height": 24,
+          "rotation": 0
+        },
+        "image7": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/TCP-Close-Call-Painting-by-pigeon.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 56.5,
+          "y": 12,
+          "width": 33,
+          "height": 33,
+          "rotation": 0
+        },
+        "image8": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/TCP-Troop-2-by-pigeon.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 51.5,
+          "y": 50.5,
+          "width": 15,
+          "height": 30,
+          "rotation": 0
+        },
+        "image9": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/TCP-Troop-3-by-pigeon.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 63,
+          "y": 50.5,
+          "width": 20,
+          "height": 30,
+          "rotation": 0
+        },
+        "image10": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/TCP-Troop-1-by-pigeon-scaled.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 79.5,
+          "y": 50.5,
+          "width": 15,
+          "height": 30,
+          "rotation": 0
+        },
+        "text1": {
+          "type": "text",
+          "content": "<i><b>\"Close Call\"</b></i>",
+          "size": 2,
+          "color": "dark",
+          "textAlign": "center",
+          "className": "",
+          "x": 51.5,
+          "y": 45,
+          "width": 43,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "type": "regular",
+      "left_title": {
+        "content": "SUBMIT YOUR CONTENT",
+        "align": "center"
+      },
+      "right_title": {
+        "content": "SUBMIT YOUR CONTENT",
+        "align": "center"
+      },
+      "elements": {
+        "Backdrop": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/Submit-Your-Content-Backdrop.png",
+          "objectFit": "cover",
+          "className": "",
+          "x": 3,
+          "y": 12,
+          "width": 91,
+          "height": 82,
+          "rotation": 0
+        },
+        "Catchphrase": {
+          "type": "heading",
+          "content": "GOT SOMETHING\nWORTH SHARING?",
+          "size": 4,
+          "color": "dark",
+          "textAlign": "right",
+          "className": "",
+          "x": 12,
+          "y": 20,
+          "rotation": 0
+        },
+        "Suggest A Topic": {
+          "type": "button",
+          "label": "SUGGEST A TOPIC",
+          "action": "inputPopup-blue-riddle_submission-What topic would you like to see light on?",
+          "className": "",
+          "x": 72,
+          "y": 17,
+          "width": 21,
+          "height": 5.5,
+          "rotation": 0
+        },
+        "Submit A Creation": {
+          "type": "button",
+          "label": "SUBMIT A CREATION",
+          "action": "inputPopup-blue-creation_submission-What's your Discord username? We'll reach out to you!",
+          "className": "",
+          "x": 72,
+          "y": 25,
+          "width": 21,
+          "height": 6,
+          "rotation": 0
+        },
+        "Share Feedback": {
+          "type": "button",
+          "label": "SHARE FEEDBACK",
+          "action": "inputPopup-blue-feedback-If you have suggestions about the newspaper, or would like to report a problem, type it in!",
+          "className": "",
+          "x": 72,
+          "y": 33,
+          "width": 21,
+          "height": 6,
+          "rotation": 0
+        },
+        "The Printer": {
+          "type": "clickbox",
+          "action": "popup-blue-That's a cool printer. Thank you Master DS for designing this page's backdrop!",
+          "className": "",
+          "x": 12,
+          "y": 46,
+          "width": 23.25,
+          "height": 29.5,
+          "rotation": 0
+        },
+        "The Lost Piece of Paper": {
+          "type": "image",
+          "src": "https://cparmies.org/wp-content/uploads/2026/12/The-Lost-Piece-of-Paper.png",
+          "objectFit": "contain",
+          "className": "",
+          "x": 63.5,
+          "y": 81,
+          "width": 4,
+          "height": 4,
+          "rotation": 0,
+          "action": "popup-blue-Oh, so you're the observant kind! The Reporting Team's accepting applications. Want to give it a shot? Check out #apply in our Discord server!"
+        }
+      }
+    }
+  ]
+}

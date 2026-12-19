@@ -6,12 +6,9 @@ const TITLE_COLOR = "#999999";
 const BRACE_COLOR = "#3d3d3d";
 const PLACEHOLDER = "No Page Title";
 
-// Text inside { } is recolored (braces hidden); everything else is HTML.
 const toHtml = (text) =>
   text.replace(/\{([^{}]*)\}/g, `<span style="color:${BRACE_COLOR}">$1</span>`);
 
-// Page titles belong to the page itself (like folds and flip areas), not to
-// its elements. Their box and size come from schema.meta.pageTitles.
 export default function PageTitles({
   config, page, editing, highlight, selected, onSelect
 }) {
@@ -19,9 +16,9 @@ export default function PageTitles({
 
   return Object.entries(config).map(([key, layout]) => {
     const { size, x, y, width, height, rotation = 0 } = layout;
-    const text = page[key] ?? "";
+    const text = page[key]?.content ?? "";
     if (text === "" && !editing) return null;
-    const textAlign = page[`${key}Align`] || layout.textAlign || "left";
+    const textAlign = page[key]?.align || layout.textAlign || "left";
 
     const className = [
       "absolute",

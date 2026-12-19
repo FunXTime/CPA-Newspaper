@@ -41,21 +41,6 @@ let nextId = 0;
 const listeners = new Set();
 const emit = () => listeners.forEach((listener) => listener());
 
-/**
- * showPopup({
- *   message: "The connection is lost. Waddle on!",
- *   tone: "blue" | "orange",
- *   input: { placeholder: "Type here", maxLength: 500 },  // optional text box
- *   buttons: [{
- *     label: "Okay",
- *     tone: "blue" | "orange",
- *     requiresInput: false,        // disabled until the text box has content
- *     onClick: (value) => {}       // value is the text box's content
- *   }]
- * })
- * A button closes the popup after its onClick, unless onClick returns false
- * or onClick opened a different popup.
- */
 export function showPopup({
   message,
   tone = "blue",
@@ -94,11 +79,10 @@ export function PopupHost() {
 
   return (
     <div
-      className="absolute inset-0 z-50 flex items-center justify-center"
+      className="absolute inset-0 z-[1000] flex items-center justify-center"
       role="dialog"
       aria-modal="true"
     >
-      {/* Oversized so the dimmed backdrop still covers everything when the page is rotated */}
       <div className="absolute bg-black/45" style={{ inset: "-100%" }} />
       <div
         className="font-burbank relative text-center select-none"

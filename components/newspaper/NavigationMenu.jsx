@@ -3,15 +3,14 @@
 import { getDullTextColor, getHighlightClass, runAction } from "@/lib";
 
 export default function NavigationMenu({
-  items, layout, context, editing, highlight
+  items, layout, context, editing, highlight, selected, onSelect
 }) {
   const entries = Object.entries(items);
-  if (entries.length === 0) return null;
+  if (entries.length === 0 && !editing) return null;
   const { x, y, width, size, rotation } = layout;
   const color = getDullTextColor(context?.palette, layout.color);
   const className = [
     "absolute",
-    editing && "pointer-events-none",
     getHighlightClass({ editing, highlight })
   ].filter(Boolean).join(" ");
   const line = `0.12em solid ${color}`;
@@ -29,15 +28,30 @@ export default function NavigationMenu({
         color
       }}
     >
+      {entries.length === 0 && (
+        <p
+          onPointerDown={editing ? (event) => onSelect("", event) : undefined}
+          className={[
+            "px-[0.3em] py-[0.08em] italic",
+            editing && "cursor-default touch-none select-none",
+            selected === "" && getHighlightClass({ editing, highlight, selected: true })
+          ].filter(Boolean).join(" ")}
+        >
+          No shortcuts
+        </p>
+      )}
       {entries.map(([label, action], index) => (
         <button
           key={label}
           type="button"
           tabIndex={editing ? -1 : 0}
-          onClick={() => runAction(action, context)}
-          className="font-burbank font-bold block w-full cursor-pointer rounded-none border-0 px-[0.3em] py-[0.08em] text-left hover:bg-black/15"
-          // One line above every button, plus one below the last. No overlapping
-          // negative margins, so lines never double up or round to different widths.
+          onPointerDown={editing ? (event) => onSelect(label, event) : undefined}
+          onClick={editing ? undefined : () => runAction(action, context)}
+          className={[
+            "font-burbank font-bold block w-full rounded-none border-0 px-[0.3em] py-[0.08em] text-left hover:bg-black/15",
+            editing ? "cursor-default touch-none select-none" : "cursor-pointer",
+            selected === label && getHighlightClass({ editing, highlight, selected: true })
+          ].filter(Boolean).join(" ")}
           style={{
             borderTop: line,
             borderBottom: index === entries.length - 1 ? line : undefined

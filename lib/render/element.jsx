@@ -1,6 +1,7 @@
 import { registry } from "@/components/newspaper/elements";
 import { runAction } from "./actions";
 import { getHighlightClass } from "./highlight";
+import { fillLikes } from "./likes";
 
 const GLOBAL_PROPERTIES = [
   "key",
@@ -29,6 +30,12 @@ export function renderElement(element, context = {}) {
     else props[key] = value;
   }
 
+  for (const key of ["content", "label"]) {
+    if (typeof props[key] === "string") {
+      props[key] = fillLikes(props[key], context.likes);
+    }
+  }
+
   const className = [
     "newspaper-element",
     "absolute",
@@ -48,8 +55,6 @@ export function renderElement(element, context = {}) {
     height = (global.width / global.aspectRatio) * canvasRatio;
   }
 
-  // The base angle is applied once, to the whole newspaper. An element's own
-  // rotation stacks on top of it through the rotated parent.
   const style = {
     left: `${global.x}cqw`,
     top: `${global.y}cqh`,

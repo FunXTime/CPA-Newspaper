@@ -1,5 +1,3 @@
-// Both shapes keep their long side exactly vertical and their bottom edge
-// exactly horizontal, so the corner is a true right angle.
 const SHAPES = {
   default: {
     idle: {
@@ -8,9 +6,9 @@ const SHAPES = {
       flap: "M366 80 C348 200 295 310 228 381 C262 381 286 408 282 444 C322 340 352 210 366 80 Z"
     },
     hover: {
-      viewBox: "155 64 231 464",
-      behind: "M376 68 L376 521 L238 521 C262 521 276 501 278 480 C315 365 352 215 376 68 Z",
-      flap: "M376 68 C315 210 235 345 159 439 C215 420 282 435 278 480 C315 365 352 215 376 68 Z"
+      viewBox: "155 64 233 464",
+      behind: "M385 68 L385 524 L238 524 C262 524 276 501 278 480 C318 365 358 215 385 68 Z",
+      flap: "M385 68 C320 210 235 345 159 439 C215 420 282 435 278 480 C318 365 358 215 385 68 Z"
     }
   },
   landing: {
@@ -46,8 +44,8 @@ function FoldShape({ state, variant, fold, colors, side }) {
       style={{
         width: `${size.width}cqw`,
         height: `${size.height}cqw`,
-        bottom: `${fold.inset.y}cqw`,
-        [reverse ? "left" : "right"]: `${fold.inset.x}cqw`,
+        bottom: 0,
+        [reverse ? "left" : "right"]: 0,
         scale: reverse ? "-1 1" : undefined,
         overflow: "visible"
       }}

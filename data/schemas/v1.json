@@ -1,46 +1,50 @@
 {
-  "meta": {
-    "version": "v1",
-    "baseRotation": -1,
-    "pages": {
-      "landing": { "width": 1178, "height": 830 },
-      "regular": { "width": 1465, "height": 852 }
-    },
-    "landingFlipForwardArea": {
-      "x": 88.75, "y": 76.75,
-      "width": 10, "height": 21
-    },
-    "flipForwardArea": {
-      "x": 89.25, "y": 74,
-      "width": 8, "height": 24.5
-    },
-    "flipReverseArea": {
-      "x": 0, "y": 74,
-      "width": 8, "height": 24.5
-    },
-    "fold": {
-      "idle": { "width": 4, "height": 7.96, "strokeWidth": 10 },
-      "hover": { "width": 7, "height": 13.94, "strokeWidth": 10 },
-      "inset": { "x": 0, "y": 0 },
-      "landingForward": {
+  "version": "v1",
+  "baseRotation": -1,
+  "pageTypes": {
+    "landing": { "width": 1178, "height": 830 },
+    "regular": { "width": 1465, "height": 852 }
+  },
+  "pageTitles": {
+    "left_title": { "size": 2, "x": 2.5, "y": 5.75, "width": 43.75, "height": 5, "textAlign": "center", "rotation": 0 },
+    "right_title": { "size": 2, "x": 50.5, "y": 5.75, "width": 43.75, "height": 5, "textAlign": "center", "rotation": 0 }
+  },
+  "navigationMenu": {
+    "x": 3, "y": 56,
+    "width": 17.5,
+    "size": 1.5,
+    "color": "dark",
+    "rotation": 0
+  },
+  "fold": {
+    "forwardLanding": {
+      "hitbox": { "x": 89, "y": 77, "width": 10, "height": 21 },
+      "indicator": {
         "idle": { "width": 4.16, "height": 7.96, "strokeWidth": 15 },
-        "hover": { "width": 9.4, "height": 13.94, "strokeWidth": 15 },
-        "inset": { "x": 0, "y": 0 }
+        "hover": { "width": 9.4, "height": 13.94, "strokeWidth": 15 }
       }
     },
-    "pageTitles": {
-      "regular": {
-        "title1": { "size": 2, "x": 2.5, "y": 5.75, "width": 43.75, "height": 5, "textAlign": "center", "rotation": 0 },
-        "title2": { "size": 2, "x": 50.5, "y": 5.75, "width": 43.75, "height": 5, "textAlign": "center", "rotation": 0 }
+    "forward": {
+      "hitbox": { "x": 89.25, "y": 74, "width": 8, "height": 24.5 },
+      "indicator": {
+        "idle": { "width": 4, "height": 7.96, "strokeWidth": 10 },
+        "hover": { "width": 7, "height": 13.94, "strokeWidth": 10 }
       }
     },
-    "navigationMenu": {
-      "x": 3, "y": 56,
-      "width": 17.5,
-      "size": 1.5,
-      "color": "dark",
-      "rotation": 0
+    "backward": {
+      "hitbox": { "x": 0, "y": 74, "width": 8, "height": 24.5 },
+      "indicator": {
+        "idle": { "width": 4, "height": 7.96, "strokeWidth": 10 },
+        "hover": { "width": 7, "height": 13.94, "strokeWidth": 10 }
+      }
     }
+  },
+  "pageSeparator": {
+    "x": 46.02, "y": 0,
+    "width": 5.17, "height": 100,
+    "gray": "rgba(0, 0, 0, 0.08)",
+    "darkGray": "rgba(0, 0, 0, 0.1)",
+    "veryDarkGray": "rgba(0, 0, 0, 0.3)"
   },
   "elements": {
     "heading": {
