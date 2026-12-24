@@ -8,19 +8,21 @@ import {
   fillPage,
   getCanvasStyle,
   getEmbedAngle,
+  getEmbedSource,
   getPageSize,
   renderPage,
   submitResponses
 } from "@/lib";
 import Editor from "@/components/Editor";
 import Toolbar from "@/components/Toolbar";
+import { SessionTelemetry } from "@/components/Telemetry";
 import { PopupHost } from "./Popup";
 import FlipAreas from "./FlipAreas";
 import PageBase from "./PageBase";
 import PageSeparator from "./PageSeparator";
 import PageTitles from "./PageTitles";
 import NavigationMenu from "./NavigationMenu";
-import { addLike as submitLike, getLikeCounts, recordSession } from "@/lib/supabase";
+import { addLike as submitLike, getLikeCounts } from "@/lib/supabase";
 
 const LIKE_POLL_MS = 10000;
 
@@ -48,8 +50,8 @@ export default function Newspaper({ issue, schema, lastIssue, palette, telemetry
   const requestedPage = Number(searchParams.get("page"));
   const highlight = searchParams.has("highlight");
   const editing = searchParams.has("editor");
-  const angleOverride =
-    parseAngle(searchParams.get("angle")) ?? getEmbedAngle(searchParams);
+  const angleOverride = parseAngle(searchParams.get("angle")) ?? getEmbedAngle(searchParams);
+  const source = getEmbedSource(searchParams.get("embed"));
 
   const [draft, setDraft] = useState(issue);
   const [selected, setSelectedElement] = useState(null);
@@ -58,7 +60,6 @@ export default function Newspaper({ issue, schema, lastIssue, palette, telemetry
   const [rotated, setRotated] = useState(true);
   const [likes, setLikes] = useState({});
   const canvasRef = useRef(null);
-  const session = useRef(null);
   const totalPages = draft.pages.length;
   const baseAngle = editing && !rotated ? 0 : (angleOverride ?? schema.baseRotation);
 
@@ -114,37 +115,6 @@ export default function Newspaper({ issue, schema, lastIssue, palette, telemetry
       clearInterval(timer);
     };
   }, [issue.issue]);
-
-  useEffect(() => {
-    if (editing || !telemetry) return;
-    session.current ??= {
-      id: crypto.randomUUID(),
-      start: Math.floor(Date.now() / 1000),
-      pages: []
-    };
-    const current = session.current;
-    let since = Date.now();
-
-    function close() {
-      const elapsed = Date.now() - since;
-      since = Date.now();
-      if (elapsed < 300) return;
-      current.pages.push({ [pageNumber]: Math.round(elapsed / 1000) });
-      recordSession(issue.issue, current);
-    }
-
-    function handleVisibility() {
-      if (document.hidden) close();
-      else since = Date.now();
-    }
-
-    if (current.pages.length === 0) recordSession(issue.issue, current);
-    document.addEventListener("visibilitychange", handleVisibility);
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibility);
-      if (!document.hidden) close();
-    };
-  }, [pageNumber, editing, telemetry, issue.issue]);
 
   const rawPage = draft.pages[pageNumber - 1];
   const currentPage = { ...fillPage(rawPage, schema), page: pageNumber };
@@ -486,10 +456,17 @@ export default function Newspaper({ issue, schema, lastIssue, palette, telemetry
           {renderPage(currentPage, renderContext)}
 
           {isSpread && <PageSeparator config={schema.pageSeparator} />}
-
-          <PopupHost />
         </div>
+
+        <PopupHost />
       </div>
+
+      <SessionTelemetry
+        enabled={telemetry && !editing}
+        issueNumber={issue.issue}
+        pageNumber={pageNumber}
+        source={source}
+      />
 
       {editing && (
         <>

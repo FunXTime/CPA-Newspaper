@@ -40,8 +40,8 @@
     }
   },
   "pageSeparator": {
-    "x": 46.02, "y": 0,
-    "width": 5.17, "height": 100,
+    "x": 45.85, "y": 3,
+    "width": 5.17, "height": 95.5,
     "gray": "rgba(0, 0, 0, 0.08)",
     "darkGray": "rgba(0, 0, 0, 0.1)",
     "veryDarkGray": "rgba(0, 0, 0, 0.3)"

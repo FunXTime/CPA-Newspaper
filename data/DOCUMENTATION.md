@@ -237,6 +237,7 @@ These options can be added to the newspaper's address as query parameters.
 **`?issue=[n]`:** Opens issue `n` instead of the latest issue
 **`?page=[n]`:** Opens page `n` of the issue
 **`?angle=[n]`:** Rotates the whole newspaper by `n` degrees, overriding the schema's `baseRotation`
-**`?embed`:** Marks the newspaper as embedded in an iframe on another site. It uses a base angle of -1, like `?angle=-1`, unless `?angle` is also given. The setting is at the top of `/lib/embed.js`
+**`?embed=[source]`:** Marks the newspaper as embedded in an iframe on another site. It uses a base angle of -1, like `?angle=-1`, unless `?angle` is also given. `source` is `cpab`, `cpa-popup` or `cpa`, and is saved with each telemetry session (`null` if missing or unknown). `cpab` and `cpa-popup` also make the page background transparent. The settings are at the top of `/lib/embed.js`
+**`?palette=[name]`:** Shows the newspaper in the given palette (`DEFAULT`, `MM`, `LC`, `HW` or `CC`, in any letter case) for this visit. Unknown names are ignored
 **`?highlight`:** Outlines every element, which helps with finding them
 **`?editor`:** Opens the editor: drag elements to move them, edit their properties from the toolbar, and use "Copy JSON" to copy the finished issue data

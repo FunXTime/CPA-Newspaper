@@ -59,11 +59,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${akira.variable} ${burbank.variable} antialiased`}>
-        <div className="min-h-full flex flex-col overflow-hidden bg-base">
-          <main>
-            {children}
-          </main>
-        </div>
+        <main>
+          {children}
+        </main>
 
         <Telemetry />
       </body>

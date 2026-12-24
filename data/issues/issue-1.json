@@ -1474,7 +1474,7 @@
         "Suggest A Topic": {
           "type": "button",
           "label": "SUGGEST A TOPIC",
-          "action": "inputPopup-blue-riddle_submission-What topic would you like to see light on?",
+          "action": "inputPopup-blue-topic_suggestion-What topic would you like to see light on?",
           "className": "",
           "x": 72,
           "y": 17,

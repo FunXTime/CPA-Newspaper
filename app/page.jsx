@@ -1,12 +1,24 @@
 import { preload } from "react-dom";
 import { getIssue, getSchema, getLatest, validatePage } from "@/lib/data";
-import { PAGE_TYPES, pageImageUrl } from "@/lib";
+import {
+  PAGE_TYPES,
+  PALETTES,
+  TRANSPARENT_EMBED_SOURCES,
+  getEmbedSource,
+  pageImageUrl
+} from "@/lib";
 import Newspaper from "@/components/newspaper/Newspaper";
+
+const firstValue = (value) => Array.isArray(value) ? value[0] : value;
 
 export default async function Home({ searchParams }) {
   const params = await searchParams;
   const telemetry = process.env.TELEMETRY?.trim().toLowerCase() !== "false";
-  const { lastIssue, palette } = await getLatest();
+  const { lastIssue, palette: latestPalette } = await getLatest();
+  const requestedPalette = firstValue(params.palette)?.toUpperCase();
+  const palette = PALETTES.includes(requestedPalette) ? requestedPalette : latestPalette;
+  const source = getEmbedSource(firstValue(params.embed));
+  const transparent = TRANSPARENT_EMBED_SOURCES.includes(source);
 
   for (const type of PAGE_TYPES) {
     preload(pageImageUrl(palette, type), {
@@ -26,12 +38,15 @@ export default async function Home({ searchParams }) {
   issue.pages.forEach((page) => validatePage(page, schema));
 
   return (
-    <Newspaper
-      issue={issue}
-      schema={schema}
-      lastIssue={lastIssue}
-      palette={palette}
-      telemetry={telemetry}
-    />
+    <>
+      {transparent && <style>{"html body { background: transparent; }"}</style>}
+      <Newspaper
+        issue={issue}
+        schema={schema}
+        lastIssue={lastIssue}
+        palette={palette}
+        telemetry={telemetry}
+      />
+    </>
   );
 }
